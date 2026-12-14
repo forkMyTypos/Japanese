@@ -3,209 +3,181 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Learn Japanese with Flashcards</title>
-<meta name="description" content="A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards."/>
-<link rel="canonical" href="https://example.com/"/>
-<meta property="og:type" content="article"/>
-<meta property="og:title" content="Learn Japanese with Flashcards"/>
-<meta property="og:description" content="A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards."/>
-<meta property="og:url" content="https://example.com/"/>
-<meta property="og:site_name" content="Learn Japanese with Flashcards"/>
+<title>Japanese.inaflash: Learn Japanese with Flashcards</title>
+<meta name="description" content="Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up."/>
+<link rel="canonical" href="https://jp.inaflash.cards/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Japanese.inaflash: Learn Japanese with Flashcards"/>
+<meta property="og:description" content="Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up."/>
+<meta property="og:url" content="https://jp.inaflash.cards/"/>
+<meta property="og:site_name" content="Japanese.inaflash"/>
 <meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Learn Japanese with Flashcards"/>
-<meta name="twitter:description" content="A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards."/>
+<meta name="twitter:title" content="Japanese.inaflash: Learn Japanese with Flashcards"/>
+<meta name="twitter:description" content="Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up."/>
 <meta name="theme-color" content="#0d0d14"/>
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="%2310131f" stroke="%233b82f6" stroke-width="1"/><polygon points="12.67 4.5 6 13.5 12 13.5 11.33 19.5 18 10.5 12 10.5 12.67 4.5" fill="%233b82f6"/></svg>'/>
-<link rel="stylesheet" href="style.css?v=8cc86595"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<link rel="stylesheet" href="style.css?v=1e152aad"/>
 <script>try{var l=localStorage.getItem("wb.last");if(l&&["01-personal-pronouns"].indexOf(l)>=0&&l!=="01-personal-pronouns")location.replace(l+"/");}catch(e){}</script>
+<script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
-<body class="shell" data-root=".">
+<body class="shell" data-root="."><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><g id="tc-mid"><path d="M4,30 L96,31" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.0" cy="30.0" r="7" fill="currentColor"/></g><g id="tc-low"><path d="M4,40 L96,53" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.0" cy="40.0" r="7" fill="currentColor"/></g><g id="tc-falling"><path d="M4,13 L34,9 L96,54" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.0" cy="13.0" r="7" fill="currentColor"/></g><g id="tc-high"><path d="M4,24 L96,7" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.0" cy="24.0" r="7" fill="currentColor"/></g><g id="tc-rising"><path d="M4,36 L36,49 L96,10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.0" cy="36.0" r="7" fill="currentColor"/></g></defs></svg><style>.tm b{display:inline-block;height:100%;aspect-ratio:5/3;flex:none;background:currentColor;-webkit-mask:var(--tcm) center/contain no-repeat;mask:var(--tcm) center/contain no-repeat}.tm b+b{margin-left:.27em}.tm b.t-mid{--tcm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M4,30 L96,31' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='4.0' cy='30.0' r='7'/%3E%3C/svg%3E")}.tm b.t-low{--tcm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M4,40 L96,53' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='4.0' cy='40.0' r='7'/%3E%3C/svg%3E")}.tm b.t-falling{--tcm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M4,13 L34,9 L96,54' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='4.0' cy='13.0' r='7'/%3E%3C/svg%3E")}.tm b.t-high{--tcm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M4,24 L96,7' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='4.0' cy='24.0' r='7'/%3E%3C/svg%3E")}.tm b.t-rising{--tcm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath d='M4,36 L36,49 L96,10' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='4.0' cy='36.0' r='7'/%3E%3C/svg%3E")}</style>
 <div class="page">
+  <nav class="rail" id="rail" aria-label="Site">
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainmenu">&#9776;</button>
+    <div class="mainmenu" id="mainmenu">
+      <div class="mm-head">Menu</div>
+      <button class="mm" id="mm-theme" aria-pressed="false"><span class="i">&#9680;</span><span class="t">Light mode</span></button>
+      <button class="mm" id="mm-lessons" aria-pressed="true"><span class="i">&#9776;</span><span class="t">Hide the lessons</span></button>
+      <button class="mm" id="mm-backup"><span class="i">&#10515;</span><span class="t">Back up &amp; restore</span></button>
+      <button class="mm" id="mm-progress"><span class="i">&#9684;</span><span class="t">My progress</span></button>
+      <button class="mm" id="mm-build"><span class="i">&#10010;</span><span class="t">Build a course</span></button>
+      <button class="mm" id="mm-pics" aria-pressed="true"><span class="i">&#127748;</span><span class="t">Pictures on</span></button>
+      <label class="mm mm-check" title="Load this page's sounds in the background so they play at once"><input type="checkbox" id="mm-preload"><span class="t">Preload sounds</span></label>
+      <label class="mm mm-check" title="Save the sounds in this browser so they play at once, even offline"><input type="checkbox" id="mm-keep"><span class="t">Keep sounds on this device</span></label>
+      <div class="mm-keep" id="keepbox" hidden><div class="mm-keepmsg" id="keepmsg" role="status" aria-live="polite"></div><div class="mm-keepbar" id="keepbar" hidden><i></i></div><div class="mm-keepbtns"><button type="button" class="mm-mini" id="keep-all">Keep every lesson</button><button type="button" class="mm-mini" id="keep-clear" hidden>Remove kept sounds</button></div></div>
+      <label class="mm mm-check" title="At the last word, › and → go on into the next lesson"><input type="checkbox" id="mm-autonext"><span class="t">Auto-start next lesson</span></label>
+      <button class="mm" id="mm-show"><span class="i">&#9881;</span><span class="t">What to show</span></button>
+      <button class="mm" id="mm-edit" aria-pressed="false"><span class="i">&#9998;</span><span class="t">Edit this course</span></button>
+      <button class="mm" id="mm-myedits"><span class="i">&#9112;</span><span class="t">My changes</span></button>
+      <div class="mm-row" id="mm-text"><span class="i">A</span><span class="t">Text size</span><span class="fsc"><button type="button" data-fs="-1" aria-label="Smaller text">&#8722;</button><span class="fsnow">100%</span><button type="button" data-fs="1" aria-label="Bigger text">+</button></span></div>
+      <button class="mm" id="mm-reset" title="Column widths, the card's place and size, what is on each side of it, and the number of wrong answers"><span class="i">&#10226;</span><span class="t">Reset the layout</span></button>
+      <div class="mm-sep"></div>
+      <button class="mm" id="mm-about"><span class="i">&#9432;</span><span class="t">About</span></button>
+      <button class="mm" id="mm-guide"><span class="i">?</span><span class="t">Guide</span></button>
+      <a class="mm" href="https://jp.inaflash.cards/privacy/"><span class="i">&#167;</span><span class="t">Privacy</span></a>
+    </div>
+  </nav>
 <aside class="menu">
-  <a class="brand" href="https://example.com/"><span class="bolt">⚡</span> Japanese.inaflash</a>
-  <div class="find"><input id="find" type="search" placeholder="Search lessons and words" aria-label="Search lessons and words" autocomplete="off"/></div>
+  <div class="mhead">
+    <a class="brand" href="https://jp.inaflash.cards/"><span class="bolt">⚡</span> Japanese.inaflash</a>
+    <button type="button" class="mcollapse" id="menu-collapse" aria-label="Collapse the menu" title="Collapse the menu">◨</button>
+  </div>
+  <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
-    <div class="grp" data-grp>Lessons</div>
-<a class="item on" href="https://example.com/01-personal-pronouns/" data-title="personal pronouns">Personal Pronouns<span class="sub">01 · 8 words</span></a>
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
+    <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
+    <div class="mtiles">
+    <a class="item big tile" id="m-all" href="https://jp.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
+    <a class="item tile" id="m-recent" href="#" hidden data-title="recently viewed"><span class="lb">Recent</span><span class="n"></span></a>
+    <a class="item tile" id="m-fav" href="#" hidden data-title="favourites"><span class="lb">Favourites</span><span class="n"></span></a>
+    </div>
+    <div class="mcourses" id="m-courses">
+      <div class="mch"><span>My lessons</span><button type="button" class="mnew" id="m-newsec" title="New folder">+ Folder</button></div>
+      <div class="mclist" id="m-clist"></div>
+    </div>
+    <div class="grp" data-grp>Explore</div>
+    <a class="item also" href="https://jp.inaflash.cards/" data-title="home"><span class="lb">Home</span></a>
+    <a class="item also" id="m-prob" href="https://jp.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
+    <a class="item also" href="https://jp.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
+    <a class="item also" href="https://jp.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
+    <a class="item also" href="https://inaflash.cards" data-title="in a flash"><span class="lb">In a Flash<span class="sub">the free flashcard app behind this course</span></span></a>
+    <div class="hits" id="hits" hidden></div>
     <div class="none" id="nohits" hidden>Nothing matches.</div>
   </nav>
-  <a class="item" href="https://example.com/video/" style="margin:6px 8px 0">▶ From a YouTube video<span class="sub">paste a link, see which of these words it uses</span></a>
-  <div class="acts"><a class="btn primary" href="https://inaflash.cards/#import=https%3A%2F%2Fexample.com%2Fdecks%2F01-personal-pronouns.json">★ Study as flashcards</a><a class="btn" href="decks/01-personal-pronouns.json" download>↓ Deck</a></div>
-  <div class="foot">A free Japanese vocabulary course · studied with <a href="https://inaflash.cards" target="_blank" rel="noopener">inaflash.cards</a></div>
+  <div class="where">
+    <div class="wk">Lesson navigation</div>
+    <div class="wnav">
+      <span class="step pv off" title="the first lesson"><span class="ch" aria-hidden="true">‹</span><span class="k">Previous</span></span>
+      <div class="wmid">
+        <div class="wlab">This lesson<button type="button" class="fav" id="fav-btn" data-folder="01-personal-pronouns" data-title="Personal Pronouns" aria-pressed="false" title="Keep this lesson in Favourites">♡</button></div>
+        <div class="wnow">Personal Pronouns</div>
+        <div class="wsub" data-fill="sub" data-cname=""></div>
+      </div>
+      <span class="step nx off" title="the last lesson"><span class="ch" aria-hidden="true">›</span><span class="k">Next</span></span>
+    </div>
+  </div>
+  <div class="mgrip" id="mgrip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize the menu" title="Drag to resize · double-click to reset"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
   <div class="slider">
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
-    <div class="name"><a href="https://example.com/">Learn Japanese with Flashcards</a> / Personal Pronouns</div>
+    <div class="name"><div class="nt"><a href="https://jp.inaflash.cards/">Learn Japanese with Flashcards</a> / <span class="lt">Personal Pronouns</span></div></div>
+    <div class="modes" id="modes" role="group" aria-label="How to study this lesson">
+      <button class="md" data-mode="info" aria-pressed="true" aria-label="Read" title="Read it — the word, what it means, and a sentence"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.6-1.4 5.6-1.4 9 .6 3.4-2 6.4-2 9-.6V19c-2.6-1.4-5.6-1.4-9 .6-3.4-2-6.4-2-9-.6z"/><path d="M12 6.1v13.5"/></svg></button>
+      <button class="md" data-mode="card" aria-pressed="false" aria-label="Cards" title="Flashcards — the answer stays hidden until you ask for it"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M5 7v11.5A2.5 2.5 0 0 0 7.5 21H16"/></svg></button>
+      <button class="md" data-mode="quiz" aria-pressed="false" aria-label="Quiz" title="Quiz — every kind of question"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.6v.4"/><path d="M12 17.2h.01"/></svg></button>
+      <button class="md" data-mode="listen" aria-pressed="false" aria-label="Listen" title="Listening — hear it first, then answer"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6"/></svg></button>
+    </div>
     <span class="hint" aria-hidden="true">← → keys</span>
     <input class="scrub" id="scrub" type="range" min="1" max="8" value="1" step="1" aria-label="Move through the words"/>
     <div class="pager"><button id="prev" aria-label="Previous word">‹</button><span class="count" id="count">1 / 8</span><button id="next" aria-label="Next word">›</button></div>
   </div>
   <div class="left" id="pic"><figure><div class="nopic">わ</div></figure></div>
+  <div class="grip" id="gripb" role="separator" tabindex="0" aria-orientation="vertical" title="Drag to resize · double-click to reset"></div>
   <div class="right info">
-    <h1 class="seo">Learn Japanese with Flashcards</h1>
-    <p class="seo">A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards.</p>
-<article class="card" data-img="" data-alt="I — わたし/わたくし/あたし" data-ch="わ">
-  <div class="th" lang="ja">わたし/わたくし/あたし</div>
-  <div class="rom">watashi, watakushi, atashi</div><div class="pos">pronoun</div>
+    <div class="showbar"><button class="showbtn" id="info-show" title="Choose what to show">&#9881; Show</button></div>
+    <h1 class="seo">Japanese.inaflash: Learn Japanese with Flashcards</h1>
+    <p class="seo">Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up.</p>
+<article class="card" data-img="" data-alt="I — わたし/わたくし/あたし" data-wid="JA_000296" data-ch="わ">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for わたし/わたくし/あたし"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>わ</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">わたし/わたくし/あたし</div></div>
+  <div class="rom">watashi, watakushi, atashi</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">I</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000296.mp3" aria-label="Play わたし/わたくし/あたし">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000296_slow.mp3" aria-label="Play わたし/わたくし/あたし slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000296.mp3" aria-label="Play わたし/わたくし/あたし">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000296_slow.mp3" aria-label="Play わたし/わたくし/あたし slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00296-i/">Word page for わたし/わたくし/あたし →</a></div>
 </article>
-<article class="card" data-img="" data-alt="I, used by male speakers — ぼく" data-ch="ぼ">
-  <div class="th" lang="ja">ぼく</div>
-  <div class="rom">boku</div><div class="pos">pronoun</div>
+<article class="card" data-img="" data-alt="I, used by male speakers — ぼく" data-wid="JA_000339" data-ch="ぼ">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for ぼく"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>ぼ</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">ぼく</div></div>
+  <div class="rom">boku</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">I, used by male speakers</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000339.mp3" aria-label="Play ぼく">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000339_slow.mp3" aria-label="Play ぼく slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000339.mp3" aria-label="Play ぼく">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000339_slow.mp3" aria-label="Play ぼく slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00339-i/">Word page for ぼく →</a></div>
 </article>
-<article class="card" data-img="" data-alt="he — かれ" data-ch="か">
-  <div class="th" lang="ja">かれ</div>
-  <div class="rom">kare</div><div class="pos">pronoun</div>
+<article class="card" data-img="" data-alt="he — かれ" data-wid="JA_000341" data-ch="か">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for かれ"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>か</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">かれ</div></div>
+  <div class="rom">kare</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">he</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000341.mp3" aria-label="Play かれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000341_slow.mp3" aria-label="Play かれ slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000341.mp3" aria-label="Play かれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000341_slow.mp3" aria-label="Play かれ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00341-he/">Word page for かれ →</a></div>
 </article>
-<article class="card" data-img="" data-alt="I (used by male speakers) — おれ" data-ch="お">
-  <div class="th" lang="ja">おれ</div>
-  <div class="rom">ore</div><div class="pos">pronoun</div>
+<article class="card" data-img="" data-alt="I (used by male speakers) — おれ" data-wid="JA_000496" data-ch="お">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for おれ"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>お</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">おれ</div></div>
+  <div class="rom">ore</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">I (used by male speakers)</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000496.mp3" aria-label="Play おれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000496_slow.mp3" aria-label="Play おれ slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000496.mp3" aria-label="Play おれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000496_slow.mp3" aria-label="Play おれ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00496-i-used-by-male-speakers/">Word page for おれ →</a></div>
 </article>
-<article class="card" data-img="" data-alt="we — われわれ" data-ch="わ">
-  <div class="th" lang="ja">われわれ</div>
-  <div class="rom">wareware</div><div class="pos">pronoun</div>
+<article class="card" data-img="" data-alt="we — われわれ" data-wid="JA_000656" data-ch="わ">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for われわれ"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>わ</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">われわれ</div></div>
+  <div class="rom">wareware</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">we</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000656.mp3" aria-label="Play われわれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000656_slow.mp3" aria-label="Play われわれ slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000656.mp3" aria-label="Play われわれ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000656_slow.mp3" aria-label="Play われわれ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00656-we/">Word page for われわれ →</a></div>
 </article>
-<article class="card" data-img="" data-alt="you (colloquial) — おまえ" data-ch="お">
-  <div class="th" lang="ja">おまえ</div>
-  <div class="rom">omae</div><div class="pos">noun</div>
+<article class="card" data-img="" data-alt="you (colloquial) — おまえ" data-wid="JA_000724" data-ch="お">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for おまえ"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>お</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">おまえ</div></div>
+  <div class="rom">omae</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">noun</div>
   <div class="en">you (colloquial)</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000724.mp3" aria-label="Play おまえ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000724_slow.mp3" aria-label="Play おまえ slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000724.mp3" aria-label="Play おまえ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000724_slow.mp3" aria-label="Play おまえ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00724-you-colloquial/">Word page for おまえ →</a></div>
 </article>
-<article class="card" data-img="" data-alt="you — きみ" data-ch="き">
-  <div class="th" lang="ja">きみ</div>
-  <div class="rom">kimi</div><div class="pos">noun</div>
+<article class="card" data-img="" data-alt="you — きみ" data-wid="JA_000781" data-ch="き">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for きみ"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>き</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">きみ</div></div>
+  <div class="rom">kimi</div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">noun</div>
   <div class="en">you</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000781.mp3" aria-label="Play きみ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000781_slow.mp3" aria-label="Play きみ slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000781.mp3" aria-label="Play きみ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000781_slow.mp3" aria-label="Play きみ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00781-you/">Word page for きみ →</a></div>
 </article>
-<article class="card" data-img="" data-alt="they — かれ ら" data-ch="か">
-  <div class="th" lang="ja">かれ ら</div>
-  <div class="rom">kare-ra</div><div class="pos">pronoun</div>
+<article class="card" data-img="" data-alt="they — かれ ら" data-wid="JA_000590" data-ch="か">
+  <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for かれ ら"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><circle cx="500.0" cy="425.0" r="280" fill="var(--vis-soft,#eef2f5)"/><text x="500.0" y="425.0" font-size="357" text-anchor="middle" dominant-baseline="central" fill="var(--vis-ink,#2f6f8f)" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif'>か</text></svg></div>
+  <div class="throw"><div class="th tc t-mid" lang="ja">かれ ら</div></div>
+  <div class="rom">kare-ra</div><div class="tone" title="tone: mid-mid"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-mid">mid</span></span></div><div class="pos">pronoun</div>
   <div class="en">they</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000590.mp3" aria-label="Play かれ ら">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000590_slow.mp3" aria-label="Play かれ ら slowly">🐢 Slowly</button></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000590.mp3" aria-label="Play かれ ら">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/ja/audio/JA_000590_slow.mp3" aria-label="Play かれ ら slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="wpl"><a href="https://jp.inaflash.cards/word/00590-they/">Word page for かれ ら →</a></div>
 </article>
-    <div class="seo"><h2>Learn Japanese with Flashcards</h2><p>A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards.</p><p>Each lesson is a readable vocabulary list you can also study as interactive flashcards — free, no signup, works offline once loaded.</p><ul><li><a href="https://example.com/01-personal-pronouns/">Personal Pronouns</a> — 8 words</li></ul></div>
+    <div class="seo"><h2>Learn Japanese with Flashcards</h2><p>A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards.</p><p>Each lesson is a readable vocabulary list you can also study as interactive flashcards — free, no signup, works offline once loaded.</p><p>A free Japanese vocabulary course with 1 lessons and 8 words. Words are shown in Japanese script with romanization and an English meaning, many have audio, and each lesson can be studied as flashcards or a quiz. No sign-up. <a href="https://jp.inaflash.cards/start/">How the course works</a>.</p><ul><li><a href="https://jp.inaflash.cards/01-personal-pronouns/">Personal Pronouns</a> — 8 words</li></ul></div>
     <dl class="vocab seo"><h2>Vocabulary (8 words)</h2><div><dt lang="ja">わたし/わたくし/あたし <span class="rom">watashi, watakushi, atashi</span></dt><dd>I</dd></div><div><dt lang="ja">ぼく <span class="rom">boku</span></dt><dd>I, used by male speakers</dd></div><div><dt lang="ja">かれ <span class="rom">kare</span></dt><dd>he</dd></div><div><dt lang="ja">おれ <span class="rom">ore</span></dt><dd>I (used by male speakers)</dd></div><div><dt lang="ja">われわれ <span class="rom">wareware</span></dt><dd>we</dd></div><div><dt lang="ja">おまえ <span class="rom">omae</span></dt><dd>you (colloquial)</dd></div><div><dt lang="ja">きみ <span class="rom">kimi</span></dt><dd>you</dd></div><div><dt lang="ja">かれ ら <span class="rom">kare-ra</span></dt><dd>they</dd></div></dl>
   </div>
 </div>
-<script>
-(function(){
- var nav=document.getElementById('nav'),find=document.getElementById('find'),
-     none=document.getElementById('nohits'),idx=null,idxTried=false;
- function items(){return nav?nav.querySelectorAll('a.item'):[];}
- function filter(q){
-  q=(q||'').trim().toLowerCase();var hits=0,i,a=items();
-  for(i=0;i<a.length;i++){
-   var t=a[i].dataset.title||'',w=a[i].dataset.words||'',
-       dup=a[i].classList.contains('dup');
-   // the shortcut list at the top repeats lessons from the full one below;
-   // while searching, only the full list answers, so a hit appears once
-   var on=q?(!dup&&(t.indexOf(q)>=0||w.indexOf(q)>=0)):true;
-   a[i].hidden=!on;if(on&&q)hits++;
-  }
-  var g=nav?nav.querySelectorAll('[data-grp]'):[];
-  for(i=0;i<g.length;i++)g[i].hidden=!!q;
-  if(none)none.hidden=!q||hits>0;
- }
- function loadIndex(){
-  if(idxTried)return;idxTried=true;
-  var base=document.body.dataset.root||'';
-  fetch(base+'/search.json').then(function(r){return r.json();}).then(function(j){
-   idx=j;var a=items(),by={},i;
-   for(i=0;i<(j.lessons||[]).length;i++)by[j.lessons[i].folder]=j.lessons[i].words;
-   for(i=0;i<a.length;i++){
-    var m=a[i].getAttribute('href').replace(/\/$/,'').split('/').pop();
-    if(by[m])a[i].dataset.words=by[m];
-   }
-   filter(find?find.value:'');
-  }).catch(function(){});
- }
- if(find){find.addEventListener('input',function(){loadIndex();filter(find.value);});
-          find.addEventListener('focus',loadIndex);}
-
- var cards=[].slice.call(document.querySelectorAll('.card')),at=0,
-     prev=document.getElementById('prev'),next=document.getElementById('next'),
-     count=document.getElementById('count'),scrub=document.getElementById('scrub'),
-     pic=document.getElementById('pic');
- function show(n){
-  if(!cards.length)return;
-  at=Math.max(0,Math.min(cards.length-1,n));
-  for(var i=0;i<cards.length;i++)cards[i].hidden=(i!==at);
-  if(count)count.textContent=(at+1)+' / '+cards.length;
-  if(prev)prev.disabled=at===0;
-  if(next)next.disabled=at===cards.length-1;
-  if(scrub)scrub.value=at+1;
-  if(pic){
-   var c=cards[at],src=c.dataset.img||'',alt=c.dataset.alt||'',
-       ch=c.dataset.ch||'';
-   pic.innerHTML='';
-   var f=document.createElement('figure');
-   function blank(){var d=document.createElement('div');d.className='nopic';
-                    d.textContent=ch;return d;}
-   if(src){
-    var im=new Image();im.alt=alt;im.loading='eager';
-    // a picture that will not load leaves the alt text sitting in the middle
-    // of an empty column, which reads as a broken page rather than a word
-    // without a picture yet
-    im.onerror=function(){f.innerHTML='';f.appendChild(blank());};
-    im.src=src;f.appendChild(im);
-   }else{f.appendChild(blank());}
-   pic.appendChild(f);
-  }
-  if(history.replaceState)history.replaceState(null,'','#'+(at+1));
- }
- if(prev)prev.onclick=function(){show(at-1);};
- if(next)next.onclick=function(){show(at+1);};
- if(scrub)scrub.oninput=function(){show(+scrub.value-1);};
- document.addEventListener('keydown',function(e){
-  if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
-  if(e.key==='ArrowLeft')show(at-1);
-  if(e.key==='ArrowRight')show(at+1);
- });
- if(cards.length){
-  var start=parseInt((location.hash||'').slice(1),10);
-  show(isFinite(start)&&start>0?start-1:0);
- }
- document.addEventListener('click',function(e){
-  var b=e.target.closest?e.target.closest('[data-play]'):null;
-  if(b){new Audio(b.dataset.play).play();}
- });
-
- // Remember where the reader got to, so the front page can send them back.
- // Only a real lesson page writes it: the front page renders lesson one for
- // everyone who has not been here, and it should not thereby claim that
- // lesson one is where they left off.
- try{var mine=document.body.dataset.lesson;
-     if(mine)localStorage.setItem('wb.last',mine);}catch(e){}
-
- // ☰ — a drawer on a phone, a collapse on a laptop. Same button, because it
- // means the same thing: show me the menu, or give me the room back.
- var burger=document.getElementById('burger'),scrim=document.getElementById('scrim'),
-     phone=function(){return matchMedia('(max-width:900px)').matches;};
- function menu(open){
-  if(phone())document.body.classList.toggle('menu-open',open);
-  else{document.body.classList.toggle('menu-hidden',!open);
-       try{localStorage.setItem('menu',open?'1':'0');}catch(e){}}
- }
- function isOpen(){return phone()?document.body.classList.contains('menu-open')
-                                :!document.body.classList.contains('menu-hidden');}
- try{if(localStorage.getItem('menu')==='0')
-      document.body.classList.add('menu-hidden');}catch(e){}
- if(burger)burger.onclick=function(){menu(!isOpen());};
- if(scrim)scrim.onclick=function(){menu(false);};
- if(nav)nav.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('a')&&phone())menu(false);});
- document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&phone())menu(false);});
-})();
-</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Japanese Vocabulary: Personal Pronouns","description":"A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards.","url":"https://example.com/","inLanguage":"ja","educationalLevel":"beginner","teaches":["I","I, used by male speakers","he","I (used by male speakers)","we","you (colloquial)","you","they"],"isPartOf":{"@type":"Course","name":"Learn Japanese with Flashcards","url":"https://example.com/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Japanese with Flashcards","description":"A free, beginner-friendly Japanese vocabulary course. Read each lesson, then study it as flashcards.","url":"https://example.com/","inLanguage":"ja","provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Learn Japanese with Flashcards","itemListElement":[{"@type":"ListItem","position":1,"name":"Personal Pronouns","url":"https://example.com/01-personal-pronouns/"}]}</script></body></html>
+<script src="shell.js?v=da5727d5"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Japanese.inaflash","alternateName":"Learn Japanese with Flashcards","url":"https://jp.inaflash.cards/","description":"Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up.","inLanguage":"en","publisher":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards","logo":"https://jp.inaflash.cards/icon-512.png"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Learn Japanese with Flashcards","description":"Free Japanese vocabulary course: 1 lessons and 8 words with Japanese script, romanization, English and audio. Flashcards and quiz, no sign-up.","url":"https://jp.inaflash.cards/","inLanguage":"ja","provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards","logo":"https://jp.inaflash.cards/icon-512.png"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Learn Japanese with Flashcards","itemListElement":[{"@type":"ListItem","position":1,"name":"Personal Pronouns","url":"https://jp.inaflash.cards/01-personal-pronouns/"}]}</script></body></html>

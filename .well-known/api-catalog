@@ -1,0 +1,25 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://jp.inaflash.cards/",
+   "service-desc": [
+    {
+     "href": "https://jp.inaflash.cards/openapi.json",
+     "type": "application/vnd.oai.openapi+json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://jp.inaflash.cards/developers/",
+     "type": "text/html"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://jp.inaflash.cards/sitemap.xml",
+     "type": "application/xml"
+    }
+   ]
+  }
+ ]
+}

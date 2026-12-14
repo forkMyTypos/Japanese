@@ -1,0 +1,206 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Japanese.inaflash",
+  "version": "1",
+  "description": "Static, public, read-only JSON files published with each inaflash language course. No key, no account, no rate limit beyond the host's own; every file allows cross-origin requests. Pages can also be read as markdown: send `Accept: text/markdown`."
+ },
+ "servers": [
+  {
+   "url": "https://jp.inaflash.cards",
+   "description": "Japanese course"
+  }
+ ],
+ "paths": {
+  "/search.json": {
+   "get": {
+    "operationId": "listLessons",
+    "summary": "Every lesson, with the words it teaches",
+    "description": "The site's whole course in one file: each lesson's folder, title, number and category, and its words as one lower-case string (script, romanization, meaning) for matching. `sentences` lists the sentence lessons.",
+    "responses": {
+     "200": {
+      "description": "The lesson index.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "lessons": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "folder": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "n": {
+              "type": "integer",
+              "description": "Lesson number."
+             },
+             "cat": {
+              "type": "string",
+              "description": "Category folder."
+             },
+             "w": {
+              "type": "integer",
+              "description": "Word count."
+             },
+             "words": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "sentences": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  },
+  "/{lesson}/words.json": {
+   "get": {
+    "operationId": "getLessonWords",
+    "summary": "One lesson's words",
+    "description": "Every word in the lesson with its romanization, meaning, tone, recordings, picture and example sentences. The lesson's page is at /{lesson}/.",
+    "parameters": [
+     {
+      "name": "lesson",
+      "in": "path",
+      "required": true,
+      "description": "A lesson's folder, as `folder` in search.json (e.g. 03-lesson-1-i-like-i-want).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The lesson's words.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "format": {
+           "const": "wb-words"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "lesson": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "language": {
+           "type": "string"
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "Stable word id, e.g. TH_000841."
+             },
+             "th": {
+              "type": "string",
+              "description": "The word in the language's own script. The key is `th` on every language's site."
+             },
+             "rom": {
+              "type": "string",
+              "description": "Romanization."
+             },
+             "en": {
+              "type": "string",
+              "description": "English meaning(s)."
+             },
+             "pos": {
+              "type": "string",
+              "description": "Part of speech."
+             },
+             "tone": {
+              "type": "string",
+              "description": "Tone pattern (Thai only)."
+             },
+             "audio": {
+              "type": "string",
+              "description": "MP3 of the word."
+             },
+             "slow": {
+              "type": "string",
+              "description": "MP3 of the word said slowly."
+             },
+             "img": {
+              "type": "string",
+              "description": "Picture of the word."
+             },
+             "ch": {
+              "type": "string",
+              "description": "Emoji."
+             },
+             "hook": {
+              "type": "string",
+              "description": "Sound-alike memory hook."
+             },
+             "sents": {
+              "type": "array",
+              "description": "Up to four example sentences.",
+              "items": {
+               "type": "object",
+               "properties": {
+                "th": {
+                 "type": "string"
+                },
+                "rom": {
+                 "type": "string"
+                },
+                "en": {
+                 "type": "string"
+                },
+                "audio": {
+                 "type": "string"
+                }
+               }
+              }
+             }
+            },
+            "required": [
+             "id",
+             "th"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  }
+ },
+ "externalDocs": {
+  "url": "https://jp.inaflash.cards/developers/",
+  "description": "The same, for people"
+ }
+}

@@ -1,0 +1,17 @@
+# Learn Japanese with Flashcards
+
+> A free Japanese vocabulary course with 1 lessons and 8 words. Words are shown in Japanese script with romanization and an English meaning, many have audio, and each lesson can be studied as flashcards or a quiz. No sign-up.
+
+## Start here
+
+- [How the course works](https://jp.inaflash.cards/start/): what it is, how a lesson works, where to begin
+- [Personal Pronouns](https://jp.inaflash.cards/01-personal-pronouns/): the first lesson
+- [All lessons](https://jp.inaflash.cards/lessons/): every lesson, searchable
+
+## Reference
+
+- [All words A–Z](https://jp.inaflash.cards/words/): every word with romanization and meaning, each on its own page
+
+## Optional
+
+- [Sitemap](https://jp.inaflash.cards/sitemap.xml): every page on the site

@@ -1,0 +1,26 @@
+{
+ "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+ "skills": [
+  {
+   "name": "look-up-a-word",
+   "type": "skill-md",
+   "description": "Look up a word in an inaflash language course: its spelling, romanization, meaning, tone, example sentences and recordings.",
+   "url": "/.well-known/agent-skills/look-up-a-word/SKILL.md",
+   "digest": "sha256:b6bc68d0908481ffb3c3840d835bcb698c6f762d57e3e466e46eb4e9bd2dc8a7"
+  },
+  {
+   "name": "get-a-lesson",
+   "type": "skill-md",
+   "description": "Get one lesson of an inaflash language course: its title, its words with meanings and recordings, and the address of its page.",
+   "url": "/.well-known/agent-skills/get-a-lesson/SKILL.md",
+   "digest": "sha256:6f0f83e3ba0eb842e6b2abf1a99947ee224f86c189873444ac504aeeae759d77"
+  },
+  {
+   "name": "read-a-page-as-markdown",
+   "type": "skill-md",
+   "description": "Read any page of an inaflash site as markdown instead of HTML.",
+   "url": "/.well-known/agent-skills/read-a-page-as-markdown/SKILL.md",
+   "digest": "sha256:2252a68df15299f012bc2a717b38733d119fb698b99d1e2caa941f471258937b"
+  }
+ ]
+}
