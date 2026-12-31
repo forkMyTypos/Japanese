@@ -1,4 +1,10 @@
 (function(){
+ // The language this site teaches. Publish writes the site's own line here
+ // (course.py, _site_lang_js; the facts are app/languages.py, SITE_ROWS): what
+ // it is called, what the line under a word is called (romanization, romaji,
+ // pinyin, or nothing), and whether its words are written with spaces between.
+ var SITE_LANG={"code": "ja", "name": "Japanese", "reads": "romaji", "reading": "kana", "ipa": false, "tones": false, "toneset": [], "spaced": false};
+ window.WB_LANG=SITE_LANG;
  var nav=document.getElementById('nav'),find=document.getElementById('find'),
      none=document.getElementById('nohits'),hits=document.getElementById('hits'),
      idx=null,idxTried=false;
@@ -743,7 +749,7 @@
     if(x.lesson){var ff=document.createElement('div');ff.className='pfrom';
      ff.appendChild(document.createTextNode('From '));
      var fl=document.createElement('a');fl.href=(document.body.dataset.root||'..')+'/'+x.lesson+'/';
-     fl.textContent=(x.title||x.lesson).replace(/ in Thai:.*$/,'');ff.appendChild(fl);full.appendChild(ff);}
+     fl.textContent=(x.title||x.lesson).replace(new RegExp(' in '+SITE_LANG.name+':.*$'),'');ff.appendChild(fl);full.appendChild(ff);}
     return full;
    }
   }
@@ -751,7 +757,7 @@
   a.className='card pw';
   a.dataset.wid=x.id||'';a.dataset.img=x.img||'';a.dataset.alt=(x.mean||'')+' — '+(x.word||'');
   a.dataset.ch=x.ch||(x.word||' ').slice(0,1);if(x.lesson)a.dataset.lesson=x.lesson;
-  var lang=document.documentElement.lang||'';
+  var lang=SITE_LANG.code;
   function div(cls,text,attr){var d=document.createElement('div');d.className=cls;if(text)d.textContent=text;
    if(attr)for(var k in attr)d.setAttribute(k,attr[k]);return d;}
   var row=div('throw');row.appendChild(div('th','' ,{lang:lang}));row.firstChild.textContent=x.word||'';
@@ -765,7 +771,7 @@
    a.appendChild(pl);}
   if(x.lesson){var f=div('pfrom');f.appendChild(document.createTextNode('From '));
    var l=document.createElement('a');l.href=(document.body.dataset.root||'..')+'/'+x.lesson+'/';
-   l.textContent=(x.title||x.lesson).replace(/ in Thai:.*$/,'');f.appendChild(l);a.appendChild(f);}
+   l.textContent=(x.title||x.lesson).replace(new RegExp(' in '+SITE_LANG.name+':.*$'),'');f.appendChild(l);a.appendChild(f);}
   return a;
  }
  function readProblems(){try{var v=JSON.parse(localStorage.getItem('wb.problems')||'[]');
@@ -792,7 +798,12 @@
   function one(lesson){
    var url;try{url=new URL((base()||'.')+'/'+lesson+'/',location.href).href;}catch(e){return Promise.resolve();}
    return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
-    var d=new DOMParser().parseFromString(h,'text/html'),byId={},byWord={};
+    var d=new DOMParser().parseFromString(h,'text/html');
+    // the card's other sentences are in the lesson's sents.json; bring them
+    // in before the copy so they travel with it (or not, offline)
+    return window.wbSmore.fill(d,url).catch(function(){}).then(function(){return d;});
+   }).then(function(d){
+    var byId={},byWord={};
     [].forEach.call(d.querySelectorAll('article.card'),function(a){
      var id=a.getAttribute('data-wid')||'',alt=a.getAttribute('data-alt')||'',cut=alt.lastIndexOf(' \u2014 ');
      if(id&&!byId[id])byId[id]=a;
@@ -819,7 +830,7 @@
       if(kept<2)[].forEach.call(bx.querySelectorAll('[data-sdir]'),function(b){b.hidden=true;});
      });
      // addresses the lesson page wrote relative to itself
-     var fix=function(el){['href','src','data-play','data-img','poster'].forEach(function(k){
+     var fix=function(el){['href','src','data-play','data-img','poster','data-src'].forEach(function(k){
       var v=el.getAttribute&&el.getAttribute(k);
       if(!v||/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(v))return;
       try{el.setAttribute(k,new URL(v,url).href);}catch(e){}
@@ -1641,6 +1652,34 @@
  // <template class="smore"> (course.py, _sentence_slider) so a lesson does not
  // build ~700 hidden sentences before its first card shows. Brought in on the
  // first ‹ ›; sentsOf reads them without bringing them in (the quiz).
+ //
+ // On a word lesson the template is empty and says where its sentences are:
+ // data-src (the lesson's sents.json) and data-k (this card's entry in it).
+ // wbSmore.fill(scope) fetches each file once and puts the sentences into
+ // the templates, so everything below works on them as before; offline or on
+ // a missing file the card simply keeps its first sentence.
+ window.wbSmore=(function(){
+  var got={};
+  function load(url){
+   if(!got[url])got[url]=fetch(url).then(function(r){return r.ok?r.json():{};})
+    .catch(function(){delete got[url];return {};});
+   return got[url];
+  }
+  function fill(scope,base){
+   var ts=[].slice.call(scope.querySelectorAll('template.smore[data-src]'));
+   if(!ts.length)return Promise.resolve();
+   return Promise.all(ts.map(function(t){
+    var u;try{u=new URL(t.getAttribute('data-src'),base||location.href).href;}catch(e){return null;}
+    return load(u).then(function(j){
+     if(!t.hasAttribute('data-src'))return;
+     var h=j&&j[t.getAttribute('data-k')];
+     if(typeof h!=='string')return;
+     t.innerHTML=h;t.removeAttribute('data-src');t.removeAttribute('data-k');
+    });
+   }));
+  }
+  return {fill:fill,load:load};
+ })();
  function sentsIn(box){
   var t=box.querySelectorAll('template.smore');
   for(var i=0;i<t.length;i++)t[i].replaceWith(t[i].content);
@@ -1654,7 +1693,22 @@
  document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.sents [data-sdir]'):null;
   if(!b)return;
-  var box=b.closest('.sents');sentsIn(box);
+  var box=b.closest('.sents');
+  if(box.querySelector('template.smore[data-src]')){
+   if(box.dataset.loading)return;
+   box.dataset.loading='1';
+   window.wbSmore.fill(box).then(function(){delete box.dataset.loading;sentStep(box,b);});
+   return;
+  }
+  sentStep(box,b);
+ });
+ // start fetching as the finger or mouse goes down, not when the click lands
+ document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest?e.target.closest('.sents [data-sdir]'):null;
+  if(b)window.wbSmore.fill(b.closest('.sents'));
+ },true);
+ function sentStep(box,b){
+  sentsIn(box);
   var all=box.querySelectorAll('.sent'),i=0,n=all.length;
   if(n<2)return;
   for(var k=0;k<n;k++)if(all[k].classList.contains('on')){i=k;break;}
@@ -1662,7 +1716,7 @@
   i=(i+(+b.dataset.sdir)+n)%n;
   all[i].classList.add('on');
   var c=box.querySelector('.scount');if(c)c.textContent=(i+1)+' / '+n;
- });
+ }
 
  // "about" beside the lesson's title: what the lesson is for, in a pop-up. The
  // text is in the page all the time (#about-lesson, not shown); this only
@@ -2216,7 +2270,9 @@
   var a=card&&card.querySelector('.aid');if(!a)return;
   var t=a.querySelector('.aidtx'),has=!!(t&&(t.textContent||'').trim());
   a.classList.toggle('empty',!has);
-  var l=a.querySelector('.aidedit span');if(l)l.textContent=has?'Edit':'Add yours';
+  var l=a.querySelector('.aidedit span'),i=a.querySelector('.aidedit i');
+  if(l)l.textContent=has?'Edit':'Add a memory hook';
+  if(i)i.textContent=has?'\u270e':'+';
  }
  var Edits=(function(){
   // `:scope > .rom` — the card's own line, not the opposite version's romanization
@@ -2361,12 +2417,28 @@
   {k:'hook',  label:'Memory hook',    sel:'.aid .aidtx', cls:'f-hook'},
   {k:'ex',    label:'Example sentence',sel:'.ex', cls:'f-ex'}
  ];
+ // Only what this language's cards have. A Spanish card has its IPA where a
+ // Thai one has a romanization and a tone; a Japanese one its kana as well.
+ (function(){
+  function at(k){for(var i=0;i<FIELDS.length;i++)if(FIELDS[i].k===k)return i;return -1;}
+  if(!SITE_LANG.tones)FIELDS.splice(at('tone'),1);
+  if(!SITE_LANG.reads)FIELDS.splice(at('rom'),1);
+  else if(SITE_LANG.reads!=='romanization')
+   FIELDS[at('rom')].label=SITE_LANG.reads.charAt(0).toUpperCase()+SITE_LANG.reads.slice(1);
+  if(SITE_LANG.ipa)FIELDS.splice(at('word')+1,0,{k:'ipa',label:'IPA',sel:':scope > .ipa',cls:'f-ipa'});
+  if(SITE_LANG.reading)FIELDS.splice(at('word')+1,0,{k:'rdg',
+   label:SITE_LANG.reading.charAt(0).toUpperCase()+SITE_LANG.reading.slice(1),sel:':scope > .rdg',cls:'f-rdg'});
+  if(SITE_LANG.code!=='th')FIELDS.splice(at('mean')+1,0,{k:'forms',label:'Notes and other forms',
+   sel:'.forms',cls:'f-forms'});
+ })();
  // Thai one side, English and the picture the other. What a vocabulary card
  // is for, and what the quiz then asks in that direction by default.
  // Thai one side, English and the picture the other — and the tone goes with
 // the Thai, because หมา and ม้า are different words and a card that asks you
 // to read one without it is asking the wrong question.
 var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
+ if(SITE_LANG.ipa)SIDES_DEFAULT.front.splice(1,0,'ipa');
+ if(SITE_LANG.reading)SIDES_DEFAULT.front.splice(1,0,'rdg');
 
  // Info mode shows the whole card, so its chooser is a single list of what
  // is visible rather than a front and a back. It was the one mode without the
@@ -2508,7 +2580,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    // so it is copied as markup; the marks go with the Tone field's tick.
    if(isS&&f.k==='word'){
     var sw=el.cloneNode(true);sw.className='f-word';
-    sw.setAttribute('lang',document.documentElement.lang||'');
+    sw.setAttribute('lang',SITE_LANG.code);
     if(want.indexOf('tone')<0)sw.querySelectorAll('.tm').forEach(function(x){x.remove();});
     host.appendChild(sw);n++;continue;
    }
@@ -2530,13 +2602,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    d.className=f.cls;
    // the tone colours travel with the word and its romanization: copied as
    // markup / class so a flashcard and a quiz show the same colours as the page
-   if(f.k==='rom'&&el.querySelector('.rt'))d.innerHTML=el.innerHTML;
+   if((f.k==='rom'&&el.querySelector('.rt'))||(f.k==='word'&&el.querySelector('.ts')))d.innerHTML=el.innerHTML;
    else d.textContent=txt;
    if(f.k==='word'){
-    var tm=(el.className||'').match(/\bt-(?:mid|low|falling|high|rising)\b/);
-    if(tm)d.className+=' tc '+tm[0];
+    var tm=(el.className||'').match(/(?:^|\s)(t-[a-z0-9]+)/);
+    if(tm)d.className+=' tc '+tm[1];
    }
-   if(f.k==='word')d.setAttribute('lang',document.documentElement.lang||'');
+   if(f.k==='word')d.setAttribute('lang',SITE_LANG.code);
    host.appendChild(d);n++;
   }
   if(!n){var e2=document.createElement('div');e2.className='f-empty';
@@ -2848,7 +2920,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
      +'<button class="nbtn" data-qs="mix" title="Every kind of question, mixed">Mixed</button>'
      +'<button class="nbtn" data-qs="classic" title="Only: what does it mean?">Classic</button></div>')
    +'<button class="nbtn qtypebtn" data-act="type" aria-pressed="false" title="Type your answer before you see the choices">\u2328 Type first</button>'
-   +'<button class="nbtn qautobtn" data-act="auto" aria-pressed="false" title="Play the Thai word as soon as a question shows it">\uD83D\uDD0A Auto-play Thai</button>'
+   +'<button class="nbtn qautobtn" data-act="auto" aria-pressed="false" title="Play the '+SITE_LANG.name+' word as soon as a question shows it">\uD83D\uDD0A Auto-play '+SITE_LANG.name+'</button>'
    +'<div class="qwrongs"><b>Wrong answers</b>'
    +'<button class="nbtn" data-n="2">2</button>'
    +'<button class="nbtn" data-n="3">3</button>'
@@ -2928,10 +3000,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  try{typeFirst=localStorage.getItem('wb.qtype')==='1';}catch(e){}
  try{qrun=parseInt(localStorage.getItem('wb.qrun'),10)||0;
      qbest=parseInt(localStorage.getItem('wb.qbest'),10)||0;}catch(e){}
- var TONES=['mid','low','falling','high','rising'];
- var KLABEL={meaning:'What does it mean?',thai:'Which is the Thai?',listen:'Listen — what does it mean?',
-  rom:'Which Thai word is this?',tone:'Which tone is it?',gap:'Which word fills the gap?',order:'Try a sentence: put the words in order',
-  say:'Say it in Thai',clip:'Hear it in the real clip \u2014 which word is it?'};
+ // By name, as the card says it; the name without its accents is the class
+ // that colours it (sắc -> t-sac), as in app/tones.py.
+ var TONES=SITE_LANG.toneset||['mid','low','falling','high','rising'];
+ function toneCls(t){return 't-'+String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+ var KLABEL={meaning:'What does it mean?',thai:'Which is the '+SITE_LANG.name+'?',listen:'Listen — what does it mean?',
+  rom:'Which '+SITE_LANG.name+' word is this?',tone:'Which tone is it?',gap:'Which word fills the gap?',order:'Try a sentence: put the words in order',
+  say:'Say it in '+SITE_LANG.name,clip:'Hear it in the real clip \u2014 which word is it?'};
  // A grammar lesson names its grammar words (ไม่, ไม่ได้, ไม่ใช่): its quiz asks
  // which of them fills the gap, on the example sentences as well as the words.
  var GW=(function(){try{return JSON.parse(document.body.getAttribute('data-grammar')||'[]');}catch(e){return [];}})();
@@ -2946,10 +3021,33 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   c.querySelectorAll('.tm,svg,.gtip,.aidedit').forEach(function(x){x.remove();});
   return (c.textContent||'').replace(/\s+/g,' ').trim();
  }
+ // the word without its article: what a sentence holds, and what a gap wants
+ function bare(el){
+  if(!el||!el.querySelector('.art'))return qtxt(el);
+  var c=el.cloneNode(true);c.querySelectorAll('.art').forEach(function(x){x.remove();});
+  return qtxt(c);
+ }
+ // Where a word is in a sentence's words. In a language with capitals the
+ // word that starts the sentence is still the word (Quiero / quiero).
+ function low(t){return SITE_LANG.spaced?String(t||'').toLowerCase():t;}
+ function tokAt(toks,w){for(var i=0;i<toks.length;i++)if(low(toks[i])===low(w))return i;return -1;}
+ // A sentence with one word blanked out. Without spaces between the words it
+ // is drawn from the words; with them, from the sentence itself, which keeps
+ // its spaces, accents and punctuation (\u00bfQuieres un caf\u00e9?).
+ function gapHtml(s,w){
+  var done=false,h='';
+  if(SITE_LANG.spaced){
+   var i=tokAt(s.toks,w),at=0,k,j;
+   for(k=0;k<=i;k++){j=s.text.indexOf(s.toks[k],at);if(j<0){i=-1;break;}if(k<i)at=j+s.toks[k].length;else at=j;}
+   if(i>=0)return '<span>'+esc(s.text.slice(0,at))+'<span class="qgap">\uFF3F\uFF3F</span>'+esc(s.text.slice(at+s.toks[i].length))+'</span>';
+  }
+  s.toks.forEach(function(t){h+=(!done&&low(t)===low(w))?(done=true,'<span class="qgap">\uFF3F\uFF3F</span>'):'<span>'+esc(t)+'</span>';});
+  return h;
+ }
  function cdata(card){
   if(card._qd)return card._qd;
-  var isS=card.classList.contains('sc'),d={isS:isS,
-   word:qtxt(card.querySelector(isS?'.th':'.throw .th')||card.querySelector('.th')),
+  var isS=card.classList.contains('sc'),wel=card.querySelector(isS?'.th':'.throw .th')||card.querySelector('.th'),
+   d={isS:isS,word:bare(wel),full:qtxt(wel),
    rom:qtxt(card.querySelector(':scope > .rom')),mean:qtxt(card.querySelector('.en')),
    snd:null,slow:null,tone:'',sents:[]};
   var ps=card.querySelectorAll('.plays [data-play]');
@@ -2975,7 +3073,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   if(!d.isS&&d.rom&&cards.length>2)k.push('rom');
   if(!d.isS&&TONES.indexOf(d.tone)>=0)k.push('tone');
   var i;
-  for(i=0;i<d.sents.length;i++)if(!d.isS&&d.sents[i].toks.indexOf(d.word)>=0&&d.sents[i].toks.length>=3){k.push('gap');break;}
+  for(i=0;i<d.sents.length;i++)if(!d.isS&&tokAt(d.sents[i].toks,d.word)>=0&&d.sents[i].toks.length>=3){k.push('gap');break;}
   for(i=0;i<d.sents.length;i++)if(d.sents[i].toks.length>=3&&d.sents[i].toks.length<=8&&d.sents[i].tr){k.push('order');break;}
   if(GW.length>=2&&d.isS&&d.sents[0]&&gwIn(d.sents[0].toks))k.push('ggap');
   // saying it needs a recording to check against, and a meaning to say
@@ -3023,6 +3121,15 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
   return m[a.length][b.length];
  }
+ // A typed word in a language with capitals and accents: "cafe" for "caf\u00e9"
+ // is a spelling slip, not a wrong word, and nobody types the \u00bf. Not in
+ // Vietnamese, where the marks are the word: ma, m\u00e1 and m\u1ea1 are three.
+ function plain(t){
+  t=String(t||'').normalize('NFD');
+  if(SITE_LANG.code!=='vi')t=t.replace(/[\u0300-\u036f]/g,'');
+  return t.normalize('NFC').toLowerCase()
+   .replace(/[^\p{L}\p{N}]+/gu,'');
+ }
  function typedRight(spec,raw){
   var t=(raw||'').trim();if(!t)return false;
   var i,c;
@@ -3033,6 +3140,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   }
   if(spec.typeThai){
    if(t.replace(/\s/g,'')===spec.typeThai.replace(/\s/g,''))return true;
+   if(SITE_LANG.spaced&&plain(t)&&(plain(t)===plain(spec.typeThai)||plain(t)===plain(spec.typeFull)))return true;
    if(spec.typeRom&&normRom(t)&&normRom(t)===normRom(spec.typeRom))return true;
   }
   return false;
@@ -3092,13 +3200,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   var textOpt=function(k,text,cls,lang){return {key:'c'+k,draw:function(el){
    var x=document.createElement('span');x.className=cls||'';if(lang)x.setAttribute('lang',lang);
    x.textContent=text;el.appendChild(x);}};};
-  var lang=document.documentElement.lang||'';
+  var lang=SITE_LANG.code;
   if(kind==='meaning'||kind==='thai'){
    var qs=(kind==='meaning')!==reversed?'front':'back',as=qs==='front'?'back':'front';
    s.face=function(el){faceInto(el,card,qs);gLabel(el,card);};
    ws=others(meIdx,wrongs,seed,function(i){return cdata(cards[i])[as==='back'?'mean':'word'];});
    s.opts=ws.concat([meIdx]).map(function(k){return cardOpt(k,as);});
-   if(as==='back')s.typeMean=d.mean;else{s.typeThai=d.word;s.typeRom=d.rom;}
+   if(as==='back')s.typeMean=d.mean;else{s.typeThai=d.word;s.typeFull=d.full;s.typeRom=d.rom;}
    // the question shows the Thai word: Auto-play Thai may say it
    if((sides[qs]||[]).indexOf('word')>=0)s.thaiSnd=d.snd;
   }else if(kind==='listen'){
@@ -3106,7 +3214,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    s.autoplay=d.snd;
    ws=others(meIdx,wrongs,seed,function(i){return cdata(cards[i]).mean;});
    s.opts=ws.concat([meIdx]).map(function(k){return textOpt(k,cdata(cards[k]).mean,'f-mean');});
-   s.typeMean=d.mean;s.typeThai=d.word;s.typeRom=d.rom;
+   s.typeMean=d.mean;s.typeThai=d.word;s.typeFull=d.full;s.typeRom=d.rom;
   }else if(kind==='rom'){
    s.face=function(el){el.innerHTML='<div class="f-rom qbig"></div>';el.firstChild.textContent=d.rom;};
    ws=others(meIdx,wrongs,seed,function(i){return cdata(cards[i]).word;});
@@ -3117,14 +3225,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     el.firstChild.textContent=d.word;};
    s.right='t:'+d.tone;s.thaiSnd=d.snd;
    s.opts=TONES.map(function(t){return {key:'t:'+t,draw:function(el){
-    el.innerHTML='<span class="tc t-'+t+' qtone">'+t+'</span>';}};});
+    el.innerHTML='<span class="tc '+toneCls(t)+' qtone">'+t+'</span>';}};});
    s.fixed=true;
   }else if(kind==='gap'){
    var sn=null,i;
-   for(i=0;i<d.sents.length;i++)if(d.sents[i].toks.indexOf(d.word)>=0&&d.sents[i].toks.length>=3){sn=d.sents[i];break;}
+   for(i=0;i<d.sents.length;i++)if(tokAt(d.sents[i].toks,d.word)>=0&&d.sents[i].toks.length>=3){sn=d.sents[i];break;}
    s.face=function(el){
-    var h='<div class="qsent" lang="'+lang+'">',done=false;
-    sn.toks.forEach(function(t){h+=(!done&&t===d.word)?(done=true,'<span class="qgap">＿＿</span>'):'<span>'+esc(t)+'</span>';});
+    var h='<div class="qsent" lang="'+lang+'">'+gapHtml(sn,d.word);
     el.innerHTML=h+'</div>'+romGapHtml(sn.rom,d.rom)+(sn.tr?'<div class="qtr"></div>':'');
     if(sn.tr)el.querySelector('.qtr').textContent=sn.tr;
    };
@@ -3134,8 +3241,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   }else if(kind==='ggap'){
    var sg=d.sents[0],gw=gwIn(sg.toks);
    s.face=function(el){
-    var h='<div class="qsent" lang="'+lang+'">',done=false;
-    sg.toks.forEach(function(t){h+=(!done&&t===gw)?(done=true,'<span class="qgap">＿＿</span>'):'<span>'+esc(t)+'</span>';});
+    var h='<div class="qsent" lang="'+lang+'">'+gapHtml(sg,gw);
     el.innerHTML=h+'</div>'+romGapHtml(sg.rom,romOfWord(gw))+(sg.tr?'<div class="qtr"></div>':'');
     if(sg.tr)el.querySelector('.qtr').textContent=sg.tr;
    };
@@ -3172,7 +3278,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    s.typeThai=d.word;s.typeRom=d.rom;
   }else if(kind==='say'){
    s.face=function(el){el.innerHTML='<div class="qtr qbigtr"></div>';el.firstChild.textContent=d.mean;gLabel(el,card);};
-   s.right='said';s.snd=d.snd;s.slow=d.slow;s.word=d.word;s.rom=d.rom;
+   s.right='said';s.snd=d.snd;s.slow=d.slow;s.word=d.full;s.rom=d.rom;
   }else if(kind==='order'){
    var so=null,j;
    for(j=0;j<d.sents.length;j++)if(d.sents[j].toks.length>=3&&d.sents[j].toks.length<=8&&d.sents[j].tr){so=d.sents[j];break;}
@@ -3231,7 +3337,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
      +'<button type="button" class="qnext qcheck">Check</button>'
      +'<button type="button" class="qskip">Show the choices</button></div>';
     typ.querySelector('span').textContent=spec.typeMean&&!spec.typeThai?'Type what it means'
-     :spec.typeThai&&!spec.typeMean?'Type it — in Thai or in romanization':'Type what it means, or the word';
+     :spec.typeThai&&!spec.typeMean?'Type it — in '+SITE_LANG.name+(SITE_LANG.reads?' or in '+SITE_LANG.reads:''):'Type what it means, or the word';
     var inp=typ.querySelector('.qin');
     var go=function(){
      if(!inp.value.trim())return;
@@ -3261,9 +3367,9 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    // what the answer was, with its sound, for every kind that hid something
    if(kind!=='meaning'&&kind!=='thai'){
     var d=cdata(card),rv=document.createElement('div');rv.className='qreveal';
-    rv.innerHTML='<b lang="'+(document.documentElement.lang||'')+'"></b> <span class="f-rom"></span> — <span class="m"></span>'
+    rv.innerHTML='<b lang="'+(SITE_LANG.code)+'"></b> <span class="f-rom"></span> — <span class="m"></span>'
      +playBtns(kind==='order'&&spec.sent?spec.sent.snd:(spec.after&&spec.after.snd)||d.snd,null);
-    rv.querySelector('b').textContent=kind==='order'&&spec.sent?spec.sent.toks.join(''):d.word;
+    rv.querySelector('b').textContent=kind==='order'&&spec.sent?(SITE_LANG.spaced?spec.sent.text:spec.sent.toks.join('')):d.full;
     rv.querySelector('.f-rom').textContent=kind==='order'?'':d.rom;
     rv.querySelector('.m').textContent=kind==='order'&&spec.sent?spec.sent.tr:d.mean;
     res.appendChild(rv);
@@ -3296,7 +3402,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  // sure" does on a flashcard, so the word comes back soon.
  function drawSay(spec,meIdx,opts,already){
   if(already)return;
-  var lang=document.documentElement.lang||'';
+  var lang=SITE_LANG.code;
   var box=document.createElement('div');box.className='qsayit';
   box.innerHTML='<p class="qsayhow">Say it out loud first. Then check.</p>'
    +'<div class="qsayans" hidden><b lang="'+lang+'"></b> <span class="f-rom"></span>'+playBtns(spec.snd,spec.slow)+'</div>'
@@ -3317,7 +3423,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
 
  // "Try a sentence": tap the words in order; tap a placed one to take it back.
  function drawOrder(spec,meIdx,opts,already){
-  var so=spec.sent,lang=document.documentElement.lang||'';
+  var so=spec.sent,lang=SITE_LANG.code;
   var box=document.createElement('div');box.className='qorder';
   box.innerHTML='<div class="qline" lang="'+lang+'"></div><div class="qtiles" lang="'+lang+'"></div>'
    +'<div class="qtbtns"><button type="button" class="qnext qcheck">Check</button>'
@@ -3406,7 +3512,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    var d=cdata(cards[a.me]),row=document.createElement('label');
    row.className='qrow '+(a.right?'ok':'no');
    row.innerHTML=(a.right?'<span class="qmark">✓</span>':'<input type="checkbox" checked>')
-    +'<span class="qw" lang="'+(document.documentElement.lang||'')+'"></span><span class="qr"></span>'
+    +'<span class="qw" lang="'+(SITE_LANG.code)+'"></span><span class="qr"></span>'
     +'<span class="qm"></span><span class="qk"></span>';
    row.querySelector('.qw').textContent=d.word;row.querySelector('.qr').textContent=d.rom;
    row.querySelector('.qm').textContent=d.mean;row.querySelector('.qk').textContent=(KLABEL[a.kind]||'').replace(/\?.*$/,'?');
@@ -3555,6 +3661,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    if(!pl||c.querySelector('.ropts'))return;
    var btns=pl.querySelectorAll('[data-play]');
    if(!btns.length)return;
+   var last=btns[btns.length-1];
+   pl.insertBefore(roMake(),last.nextSibling);
+  });
+  roPaint();
+ }
+ // the two settings, for a card's own row and for the phone's "Read" menu
+ function roMake(){
    var w=document.createElement('span');w.className='ropts';
    // full words when the pane is wide; on a narrow one the CSS keeps the
    // short forms, so the row still fits on one line
@@ -3564,10 +3677,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     +'<span class="lg">Play it</span><span class="sh">🔁</span> '
     +'<input type="number" class="ro-n" min="1" max="9" inputmode="numeric" aria-label="how many times"> '
     +'<span class="lg">times</span><span class="sh">×</span></label>';
-   var last=btns[btns.length-1];
-   pl.insertBefore(w,last.nextSibling);
-  });
-  roPaint();
+   return w;
  }
  function autoPlayCard(card){
   if(!RO.auto||!card||!document.body.classList.contains('mode-info'))return;
@@ -3633,9 +3743,15 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     var bm=b[i].dataset.mode,on=mode==='quiz'?(bm===(qstyle==='listen'?'listen':'quiz')):bm===mode;
     b[i].setAttribute('aria-pressed',on?'true':'false');
    }
+   paintModeBtn();
   }
   if(mode==='card')buildCard();
   if(mode==='quiz')buildQuiz();
+  // the gap and word-order questions are made from a card's sentences, and on
+  // a word lesson all but the first are in sents.json until something asks
+  if(mode==='quiz'&&window.wbSmore&&document.querySelector('template.smore[data-src]'))
+   window.wbSmore.fill(document).then(function(){
+    [].forEach.call(document.querySelectorAll('article.card'),function(c){delete c._qd;});});
   paintEnd();
   draw();
   try{localStorage.setItem('wb.mode',mode==='quiz'&&qstyle==='listen'?'listen':mode);}catch(e){}
@@ -4022,11 +4138,75 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   setLessons(document.body.classList.contains('no-lessons'));
  });
 
+ // ------------------------------------------------- the phone's one menu
+ //
+ // Dan: "We just need the important information. Menus can collapse to give
+ // us more space." On a phone the modes and their settings are put away
+ // behind one button at the end of the bar, which says the mode you are in:
+ // "Read ▾". Open (body.tools-open; style.css, "the phone, made roomy"), it
+ // shows the five modes and that mode's settings. The flashcards' and the
+ // quiz's are the rows they already had; reading gets one here, for what used
+ // to sit on the card: What to show, Change picture, Auto-play, Play it N times.
+ function paintModeBtn(){
+  var b=document.getElementById('modebtn'),m=document.getElementById('modes');
+  if(!b||!m)return;
+  var on=m.querySelector('[data-mode][aria-pressed="true"]')||m.querySelector('[data-mode]');
+  if(!on)return;
+  var ic=on.querySelector('.mi'),t=on.getAttribute('aria-label')||'';
+  b.innerHTML='';
+  if(ic)b.appendChild(ic.cloneNode(true));
+  var s=document.createElement('span');s.textContent=t;b.appendChild(s);
+  b.setAttribute('aria-label',t+' \u2014 change how you study, and its settings');
+ }
+ function toolsOpen(on){
+  if(on)readTools();
+  document.body.classList.toggle('tools-open',on);
+  var b=document.getElementById('modebtn');
+  if(b)b.setAttribute('aria-expanded',on?'true':'false');
+  if(!on)return;
+  var pe=document.getElementById('mo-pic');
+  if(pe)pe.hidden=!document.querySelector('.left .picedit');
+ }
+ // reading's own settings, made the first time the menu opens
+ function readTools(){
+  if(document.querySelector('.mopts'))return;
+  var o=document.createElement('div');o.className='mopts';
+  o.innerHTML='<button type="button" id="mo-show">\u2699 What to show</button>'
+   +'<button type="button" id="mo-pic">\u270e Change picture</button>';
+  if(document.querySelector('.card .ropts'))o.appendChild(roMake());
+  document.querySelector('.slider').appendChild(o);roPaint();
+  o.querySelector('#mo-show').addEventListener('click',function(){toolsOpen(false);infoPanel();});
+  o.querySelector('#mo-pic').addEventListener('click',function(){
+   var p=document.querySelector('.left .picedit');toolsOpen(false);if(p)p.click();
+  });
+ }
+ (function(){
+  var sl=document.querySelector('.slider'),md=document.getElementById('modes');
+  if(!sl||!md)return;
+  var b=document.createElement('button');
+  b.type='button';b.id='modebtn';b.className='modebtn';
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','modes');
+  sl.appendChild(b);paintModeBtn();
+  b.addEventListener('click',function(){
+   toolsOpen(!document.body.classList.contains('tools-open'));b.blur();
+  });
+  // choosing a mode is the end of it; so is a tap on the card, or Escape.
+  // The settings stay open, because they are changed two at a time.
+  document.addEventListener('click',function(e){
+   if(!document.body.classList.contains('tools-open'))return;
+   var t=e.target;if(!t||!t.closest||!document.contains(t))return;
+   if(t.closest('.modes [data-mode]')||!t.closest('.slider,.mbar,.qtools,.fbar,.sides,.sheet'))toolsOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+   if(e.key==='Escape'&&document.body.classList.contains('tools-open'))toolsOpen(false);
+  });
+ })();
+
  // ------------------------------------------------- the phone's top bar
  //
  // Dan: "On mobile the menus are taking up way too much space." On a phone
- // the bar is one line now and the modes are tabs at the bottom (style.css,
- // "the phone, made roomy"). Two things the stylesheet cannot do:
+ // the bar is one line (style.css, "the phone, made roomy"). Two things the
+ // stylesheet cannot do:
  // - the strip that held the lessons' button is gone, so the lesson's title
  //   opens them - it is what a reader taps to ask "where am I, what else?";
  // - the bar steps out of the way while the reader goes down the page, and
@@ -4048,7 +4228,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    requestAnimationFrame(function(){
     tick=false;
     var y=window.scrollY||0,d=y-last;
-    if(!narrow()||y<80||body.classList.contains('mm-open')
+    if(!narrow()||y<80||body.classList.contains('mm-open')||body.classList.contains('tools-open')
        ||!body.classList.contains('no-lessons'))body.classList.remove('bar-off');
     else if(d>8)body.classList.add('bar-off');
     else if(d<-8)body.classList.remove('bar-off');
@@ -4187,7 +4367,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
       +'<th>Right</th><th>Wrong</th><th>How it stands</th><th>Next review</th></tr>';
      for(i=0;i<v.length&&i<400;i++){
       var r=v[i],it=e.item(r.id,'th')||{},L2=r.dirs.th||'met',due=it.due&&it.box?Math.round((it.due-now)/864e5):null;
-      html+='<tr><td lang="'+(document.documentElement.lang||'')+'">'+esc(r.word.th)+'</td><td>'+esc(r.word.en)+'</td>'
+      html+='<tr><td lang="'+(SITE_LANG.code)+'">'+esc(r.word.th)+'</td><td>'+esc(r.word.en)+'</td>'
        +'<td class="n">'+r.right+'</td><td class="n">'+r.wrong+'</td>'
        +'<td class="'+(rank[L2]>=3?'ok':'warn')+'">'+(PLAB[L2]||L2)+'</td>'
        +'<td class="n">'+(due===null?'—':due<=0?'now':due===1?'tomorrow':'in '+due+' days')+'</td></tr>';
@@ -4206,7 +4386,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     }
     // share the numbers, never the words
     var sh=body.querySelector('.pshare'),host=location.host||'this site',
-        lang=document.documentElement.lang==='th'?'Thai ':'';
+        lang=SITE_LANG.name+' ';
     var text=per==='day'?'I learned '+learnedN+' '+lang+'words today on '+host+' ('+sm.learned+' so far).'
      :per==='week'?'I learned '+learnedN+' '+lang+'words this week on '+host+', '+run+' day'+(run===1?'':'s')+' in a row ('+sm.learned+' so far).'
      :'I have learned '+sm.learned+' '+lang+'words on '+host+'.';
@@ -5728,7 +5908,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     if(tx){var hk=tx.querySelector('.hook'),c=tx.cloneNode(true),h2=c.querySelector('.hook');if(h2)h2.remove();
      o.hook=hk?(hk.textContent||'').replace(/\s+/g,' ').trim().slice(0,80):'';
      o.aid=(c.textContent||'').replace(/\s+/g,' ').trim().slice(0,320);}
-    o.tones=[].map.call(card.querySelectorAll(':scope > .rom .rt'),function(r){var m=/\bt-([a-z]+)/.exec(r.className);return [(r.textContent||'').trim(),m?m[1]:''];})
+    o.tones=[].map.call(card.querySelectorAll(':scope > .rom .rt'),function(r){var m=/\bt-([a-z0-9]+)/.exec(r.className);return [(r.textContent||'').trim(),m?m[1]:''];})
      .filter(function(x){return x[0];}).slice(0,12);
     var pls=card.querySelectorAll('.plays [data-play]');if(pls[1])o.slow=new URL(pls[1].dataset.play,location.href).href;
    }catch(e){}
@@ -6104,4 +6284,133 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  x.addEventListener('click',function(){el.remove();});
  el.appendChild(p);el.appendChild(x);
  right.insertBefore(el,right.firstChild);
+})();
+
+// My language (14 Dec 2026). English is the master copy of every course; a
+// learner who reads another language better can have the meanings and the
+// sentence translations in it. WordBase publishes meanings-<lang>.json for
+// each language whose text has been checked, and lists them in nav.json
+// ("lt"); a site with none lists none, and nothing here shows. Desktop Chrome
+// also has a built-in translator: languages not done yet can use it, and say
+// "automatic translation", since nobody has read it. It is never published,
+// so search engines never see it.
+(function(){
+ var b=document.body;if(!b)return;
+ var root=b.dataset.root||'';
+ var KEY='wb.mylang',AUTO=['th','ja','ko','zh','es','it','fr','de','pt','vi','id','ru'];
+ var NAMES={th:'ไทย',ja:'日本語',ko:'한국어',zh:'中文',es:'Español',it:'Italiano',fr:'Français',
+  de:'Deutsch',pt:'Português',vi:'Tiếng Việt',id:'Bahasa Indonesia',ru:'Русский'};
+ var LANG='en',DATA=null,STORED={},tr=null,trLang='',busy=false,pend=false;
+ function norm(t){return String(t||'').replace(/\s+/g,' ').trim();}
+ function hasTr(){return typeof self!=='undefined'&&'Translator' in self;}
+ function load(l){
+  if(!STORED[l])return Promise.resolve(null);
+  return fetch(root+'/meanings-'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json();})
+   .catch(function(){return null;});
+ }
+ function translator(l){
+  if(!hasTr())return Promise.resolve(null);
+  if(tr&&trLang===l)return Promise.resolve(tr);
+  try{
+   return self.Translator.create({sourceLanguage:'en',targetLanguage:l})
+    .then(function(t){tr=t;trLang=l;return t;}).catch(function(){return null;});
+  }catch(e){return Promise.resolve(null);}
+ }
+ // every place a meaning or a translation is printed, with the key it is
+ // published under: [element, 'w'|'s', key, card or null]
+ function targets(scope){
+  var out=[];
+  (scope.querySelectorAll?scope:document).querySelectorAll('article.card').forEach(function(c){
+   var en=c.querySelector(':scope > .en');if(!en)return;
+   var s=c.querySelector(':scope > .th.st');
+   if(s)out.push([en,'s',norm(s.textContent),c]);
+   else out.push([en,'w',c.dataset.wid||'',c]);
+  });
+  (scope.querySelectorAll?scope:document).querySelectorAll('.sx').forEach(function(x){
+   var n=x.nextElementSibling;
+   while(n&&!n.classList.contains('st')&&!n.classList.contains('sx'))n=n.nextElementSibling;
+   if(n&&n.classList.contains('st'))out.push([n,'s',norm(x.textContent),null]);
+  });
+  return out;
+ }
+ function put(el,text,auto,card){
+  if(el.dataset.ltEn!==undefined&&el.textContent===text)return;   // no change, no mutation
+  if(el.dataset.ltEn===undefined)el.dataset.ltEn=el.textContent;
+  el.textContent=text;el.classList.toggle('lt-auto',!!auto);
+  if(auto)el.title='automatic translation';else el.removeAttribute('title');
+  el.setAttribute('lang',LANG);
+  var also=card&&card.querySelector(':scope > .also');
+  if(also)also.hidden=true;           // the gloss carries every sense
+ }
+ function back(el,card){
+  if(el.dataset.ltEn===undefined)return;
+  el.textContent=el.dataset.ltEn;delete el.dataset.ltEn;
+  el.classList.remove('lt-auto');el.removeAttribute('title');el.removeAttribute('lang');
+  var also=card&&card.querySelector(':scope > .also');if(also)also.hidden=false;
+ }
+ function apply(scope){
+  var list=targets(scope||document);
+  if(LANG==='en'){list.forEach(function(t){back(t[0],t[3]);});return Promise.resolve();}
+  var miss=[];
+  list.forEach(function(t){
+   var v=DATA&&(t[1]==='w'?DATA.w[t[2]]:DATA.s[t[2]]);
+   if(v)put(t[0],v,false,t[3]);
+   else if(t[0].dataset.ltDone!==LANG)miss.push(t);
+  });
+  if(!miss.length)return Promise.resolve();
+  return translator(LANG).then(function(T){
+   if(!T)return;
+   return miss.reduce(function(p,t){return p.then(function(){
+    var src=t[0].dataset.ltEn!==undefined?t[0].dataset.ltEn:t[0].textContent;
+    if(!norm(src))return;
+    return T.translate(src).then(function(out){if(LANG===trLang){put(t[0],out,true,t[3]);t[0].dataset.ltDone=LANG;}})
+     .catch(function(){});
+   });},Promise.resolve());
+  });
+ }
+ function setLang(l){
+  LANG=l||'en';
+  try{localStorage.setItem(KEY,LANG);}catch(e){}
+  document.querySelectorAll('[data-lt-done]').forEach(function(e){delete e.dataset.ltDone;});
+  b.dataset.mylang=LANG;
+  var note=document.getElementById('mm-lang-note');
+  if(note)note.hidden=!(LANG!=='en'&&!STORED[LANG]);
+  if(LANG==='en'){DATA=null;return apply(document);}
+  return load(LANG).then(function(d){DATA=d||{w:{},s:{}};return apply(document);});
+ }
+ function picker(langs){
+  var mm=document.getElementById('mainmenu');if(!mm)return;
+  var row=document.createElement('div');row.className='mm-row mm-lang';row.id='mm-lang';
+  var lab=document.createElement('label');
+  var i=document.createElement('span');i.className='i';i.textContent='🌐';
+  var t=document.createElement('span');t.className='t';t.textContent='My language';
+  var sel=document.createElement('select');sel.id='mylang';sel.setAttribute('aria-label','My language');
+  function opt(v,txt){var o=document.createElement('option');o.value=v;o.textContent=txt;sel.appendChild(o);}
+  opt('en','English');
+  langs.forEach(function(l){opt(l.code,l.native||NAMES[l.code]||l.code);});
+  if(hasTr())AUTO.forEach(function(c){if(!STORED[c])opt(c,(NAMES[c]||c)+' — automatic');});
+  lab.appendChild(i);lab.appendChild(t);lab.appendChild(sel);row.appendChild(lab);
+  var note=document.createElement('div');note.id='mm-lang-note';note.className='mm-note';
+  note.textContent='Automatic translation: made in your browser, not checked by anyone yet.';
+  note.hidden=true;row.appendChild(note);
+  var head=mm.querySelector('.mm-head');
+  mm.insertBefore(row,head?head.nextSibling:mm.firstChild);
+  var saved='en';try{saved=localStorage.getItem(KEY)||'en';}catch(e){}
+  if(!sel.querySelector('option[value="'+saved+'"]'))saved='en';
+  sel.value=saved;
+  sel.addEventListener('change',function(){setLang(sel.value);});
+  if(saved!=='en')setLang(saved);
+  // cards drawn later (the next sentences, a quiz, a study session)
+  if(typeof MutationObserver!=='undefined')new MutationObserver(function(){
+   if(LANG==='en')return;
+   if(busy){pend=true;return;}
+   busy=true;requestAnimationFrame(function(){apply(document).then(function(){
+    busy=false;if(pend){pend=false;apply(document);}});});
+  }).observe(b,{childList:true,subtree:true});
+ }
+ fetch(root+'/nav.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  var langs=(j&&j.lt)||[];
+  langs.forEach(function(l){STORED[l.code]=1;});
+  if(langs.length)picker(langs);
+ }).catch(function(){});
 })();

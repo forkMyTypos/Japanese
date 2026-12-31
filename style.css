@@ -1165,6 +1165,9 @@ body.hide-tone .tone, body.hide-tone .f-tone { display: none }
 .trule th, .trule td { border: 1px solid var(--edge); padding: 7px 10px;
   text-align: center; white-space: nowrap }
 .trule th { color: var(--faint); font-weight: 600 }
+/* the Vietnamese and Chinese one: three columns, no wider than the phone */
+.trule.fit table { min-width: 0; width: 100% }
+.trule.fit th, .trule.fit td { white-space: normal }
 .trule th.cls { text-align: left; color: var(--bright); text-transform: capitalize }
 
 /* ------------------------------------------------- the reader's own copy */
@@ -1401,6 +1404,8 @@ body.lean{display:block;min-height:100vh;overflow:auto;background:var(--s0);colo
    same marks the word cards use set above it. A word whose syllables are on
    different tones keeps the plain colour; its marks still show each one. */
 .tw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.25}
+/* a language with no tones has nothing above the word: it runs on as text */
+.tw.fl{display:inline;line-height:inherit}
 .tw .tm{display:block;font-style:normal;height:.62em;line-height:0;margin-bottom:1px;opacity:.85}
 .tw .tm .tmark{height:100%;width:auto;display:block}
 body.hide-tone .tw .tm{display:none}
@@ -1531,6 +1536,20 @@ html.light-pre body,body.light{--tone-mid:#4f6475;--tone-low:#1f62d0;--tone-fall
 .tc.t-falling,.tw.t-falling,.rt.t-falling{color:var(--tone-falling)}
 .tc.t-high,.tw.t-high,.rt.t-high{color:var(--tone-high)}
 .tc.t-rising,.tw.t-rising,.rt.t-rising{color:var(--tone-rising)}
+/* a word and the comma after it: never a line break between them */
+.nb{white-space:nowrap}
+/* Vietnamese and Chinese, in the colour of the Thai tone that moves the same
+   way: level grey (Chinese 1st, high and level: gold), falling red, rising
+   green, low blue. `.ts` is one syllable of a word on several tones. The one
+   movement Thai has no colour for, the catch in ngã, has its own. */
+:root{--tone-broken:#c79bf2}
+html.light-pre body,body.light{--tone-broken:#7a3fb5}
+.tc.t-ngang,.tw.t-ngang,.rt.t-ngang,.ts.t-ngang,.tc.t-neutral,.tw.t-neutral,.rt.t-neutral,.ts.t-neutral{color:var(--tone-mid)}
+.tc.t-huyen,.tw.t-huyen,.rt.t-huyen,.ts.t-huyen,.tc.t-3rd,.tw.t-3rd,.rt.t-3rd,.ts.t-3rd{color:var(--tone-low)}
+.tc.t-sac,.tw.t-sac,.rt.t-sac,.ts.t-sac,.tc.t-2nd,.tw.t-2nd,.rt.t-2nd,.ts.t-2nd{color:var(--tone-rising)}
+.tc.t-nang,.tw.t-nang,.rt.t-nang,.ts.t-nang,.tc.t-4th,.tw.t-4th,.rt.t-4th,.ts.t-4th{color:var(--tone-falling)}
+.tc.t-hoi,.tw.t-hoi,.rt.t-hoi,.ts.t-hoi,.tc.t-1st,.tw.t-1st,.rt.t-1st,.ts.t-1st{color:var(--tone-high)}
+.tc.t-nga,.tw.t-nga,.rt.t-nga,.ts.t-nga{color:var(--tone-broken)}
 /* the word beside its male / female badge */
 .throw{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
 .throw .gword{margin:0}
@@ -1804,8 +1823,13 @@ body.sec-out .menu .mlist{outline:1px dashed color-mix(in srgb,var(--bad) 60%,tr
   text-transform:none;font-weight:600;cursor:pointer}
 .info .aid .aidedit:hover{border-color:var(--accent);color:var(--accent3)}
 .info .aid .aidtx.mine{white-space:pre-line;font-size:0.9375rem;color:var(--text2);margin-top:8px;line-height:1.5}
-.info .aid.empty .aidtx:empty::before{content:"Add your own way to remember this \2014 a sound, a picture, a story.";
-  display:block;margin-top:8px;font-size:0.8125rem;color:var(--faint);font-style:italic}
+.info .aid .aidedit i{font-style:normal}
+/* nothing written yet: one line that offers it, not a box with nothing in it */
+.info .aid.empty{border:0;background:none;padding:0;margin-top:14px}
+.info .aid.empty .kt{display:none}
+.info .aid.empty .aidedit{margin-left:0;border:0;padding:6px 0;font-size:0.8125rem;color:var(--muted)}
+.info .aid.empty .aidedit:hover{color:var(--accent3)}
+.info .aid.empty .aidtx:has(textarea){padding:0 0 4px}
 .info .aid .aidtx textarea.edin{width:100%;box-sizing:border-box;margin-top:8px;min-height:64px}
 
 /* ✎ Picture, on the picture pane */
@@ -2120,48 +2144,66 @@ html.light-pre body,body.light{--mo-line:#55606f;--mo-roof:#7d8797;--mo-tooth:#f
    reading: the ☰ and the pager on one line, the five modes on a second, the
    crumb on a third, the scrubber on a fourth, then the brand strip.
 
-   Now (his pick of three drawings, "Option A"):
-   - one 48px bar: ☰ · category over lesson title ▾ · ‹ 1/18 ›, with the
-     scrubber as a line along its bottom edge that can still be dragged;
-   - the modes as tabs along the bottom of the screen, where the thumb is;
+   Nov 2026: one slim bar on top and the modes as tabs along the bottom.
+   Dec 2026, Dan: "We just need the important information. Menus can collapse
+   to give us more space." Two bars and a row or three of settings were still
+   16-30% of a 360x636 screen, and a word's meaning sat below the fold. Now:
+   - one 44px bar: ☰ · lesson title ▾ · ‹ 1/18 › · "Read ▾", with the scrubber
+     as a line along its bottom edge that can still be dragged;
+   - "Read ▾" (#modebtn, made in shell.js) says how you are studying and holds
+     everything that is a menu: the five modes, and under them that mode's own
+     settings (body.tools-open). Shut, none of it takes any room;
    - the bar steps up out of the way while reading down the page and comes
      back the moment the reader scrolls up (shell.js, "the phone's top bar");
    - no brand strip: the lessons open from the title, and both they and the ☰
      menu come up as sheets from the bottom rather than drawers from the side.
    Below the earlier phone rules on purpose, so these are the ones that win. */
+.modebtn,.mopts{display:none}
 @media(max-width:900px){
-  :root{--tabs:calc(56px + env(safe-area-inset-bottom,0px))}
-  body:has(#modes){padding-bottom:var(--tabs)}
+  :root{--tb:44px;--foot:env(safe-area-inset-bottom,0px)}
+  body:has(#modes){padding-bottom:var(--foot)}
+  .page,body.yt-on .page{grid-template-columns:44px minmax(0,1fr)}
 
   /* the bar */
-  .rail{align-items:center;padding:0 0 0 8px;height:48px;transition:top .2s ease}
-  .slider{flex-wrap:nowrap;gap:6px;height:48px;box-sizing:border-box;
-    padding:0 8px 0 2px;transition:top .2s ease}
-  body.bar-off .rail,body.bar-off .slider{top:-56px}
+  .rail{align-items:center;align-self:start;width:44px;padding:0;height:var(--tb);
+    box-sizing:border-box;background:none;border:0;pointer-events:none;transition:top .2s ease}
+  .rail .burger{pointer-events:auto}
+  .slider{flex-wrap:nowrap;gap:0;height:var(--tb);box-sizing:border-box;
+    padding:0 4px 0 0;transition:top .2s ease}
+  /* the bar's colour runs on behind the ☰. The scrubber itself starts beside
+     the ☰, not under it: a finger on its first stop hit the ☰ instead. */
+  .slider::before{content:"";position:absolute;left:-44px;top:0;width:44px;
+    height:var(--tb);background:var(--s0);border-bottom:1px solid var(--line);box-sizing:border-box}
+  .slider:has(.scrub){border-bottom:0}
+  .slider:has(.scrub)::before{border-bottom:3px solid var(--accent);height:calc(var(--tb) + .5px)}
+  body.bar-off .rail,body.bar-off .slider{top:-52px}
   .slider .name{order:0;flex:1 1 auto;min-width:0;align-items:center;gap:6px;
     height:100%;font-size:0.875rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .slider .name .aboutlink{display:none}
-  /* "Category / Title" as two lines, small over large. The " / " between them
-     is a bare text node, so the line's own size is zero and each half sets
-     its own. Only where there is a title heading: the front page's crumb is
-     all text, and this would make it vanish. */
-  .slider .name .nt:has(.lt){font-size:0;display:flex;flex-direction:column;
-    justify-content:center;line-height:1.25;min-width:0}
-  .slider .name .nt:has(.lt) a{font-size:0.6875rem;font-weight:600;color:var(--dim);
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .slider .name .nt .lt{display:block;font-size:0.875rem;overflow:hidden;
+  /* "Category / Title": the title alone. The category is in the lessons' sheet
+     the title opens. The " / " between them is a bare text node, so the
+     line's own size is zero and the title sets its own. Only where there is a
+     title heading: the front page's crumb is all text and would vanish. */
+  .slider .name .nt:has(.lt){font-size:0;min-width:0}
+  .slider .name .nt:has(.lt) a{display:none}
+  .slider .name .nt .lt{display:block;font-size:0.8125rem;overflow:hidden;
     text-overflow:ellipsis;white-space:nowrap}
   body:has(aside.menu) .slider .name::after{content:"\25BE";flex:none;
     color:var(--dim);font-size:0.75rem}
-  .slider .pager{order:1;gap:2px}
-  .slider .pager button{width:34px;height:34px}
-  .slider .pager .count{min-width:46px;font-size:0.75rem}
+  .slider .pager{order:1;gap:0}
+  /* 44px to hit, nothing drawn round them: four boxes in a row were louder
+     than the word they were there to turn */
+  .slider .pager button,.rail .burger{width:44px;height:var(--tb);background:none;border:0;
+    font-size:1.25rem;color:var(--text2);-webkit-tap-highlight-color:transparent}
+  .rail .burger{font-size:1.125rem;height:36px;margin:4px 0}
+  .slider .pager button{width:38px}
+  .slider .pager .count{min-width:0;font-size:0.75rem;word-spacing:-.35em}
   .slider .ytbtn{order:0;flex:none}
 
   /* the scrubber: a line along the bar's bottom edge. 16px tall so a thumb
      can catch it, 3px drawn. --p is how far along, set by show() in shell.js;
      Firefox draws that part itself. */
-  .slider .scrub{position:absolute;left:0;right:0;bottom:-8px;width:100%;
+  .slider .scrub{position:absolute;left:0;right:0;top:calc(var(--tb) - 9px);width:100%;
     height:16px;margin:0;padding:0;flex:none;min-width:0;order:0;
     -webkit-appearance:none;appearance:none;background:transparent;
     z-index:2;touch-action:none;cursor:pointer}
@@ -2175,44 +2217,78 @@ html.light-pre body,body.light{--mo-line:#55606f;--mo-roof:#7d8797;--mo-tooth:#f
   .slider .scrub::-moz-range-thumb{width:10px;height:10px;border-radius:50%;
     background:var(--accent);border:2px solid var(--s0)}
 
-  /* the modes, as tabs along the bottom. Still inside .slider in the markup,
-     so nothing that finds them by #modes or .md changes; `top` rather than a
-     transform moves the bar away, because a transform on .slider would make
-     this fixed bar move with it. */
-  .slider .modes{position:fixed;left:0;right:0;bottom:0;z-index:13;order:0;
-    display:flex;gap:0;height:var(--tabs);box-sizing:border-box;
-    padding:0 4px env(safe-area-inset-bottom,0px);
-    background:var(--s0);border-top:1px solid var(--line)}
-  .slider .md,.slider .md.gmode{flex:1 1 0;min-width:0;width:auto;height:56px;
+  /* the one button for everything that is a menu */
+  .modebtn{order:2;flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;
+    margin:0 4px 0 2px;padding:0 8px;border:1px solid var(--edge);border-radius:9px;
+    background:var(--s2);color:var(--text);font:inherit;font-size:0.75rem;font-weight:600;
+    line-height:1;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+  .modebtn::before{content:"";position:absolute;inset:-7px -4px}   /* 44px to hit */
+  .modebtn::after{content:"\25BE";color:var(--dim);font-size:0.6875rem}
+  .modebtn .mi{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;
+    stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  body.tools-open .modebtn{background:var(--accentbg);border-color:var(--accent);color:var(--accent3)}
+  body.tools-open .modebtn::after{content:"\25B4";color:inherit}
+  .modes[hidden]~.modebtn{display:none}
+  /* in game mode the Quiz button pulses when Flash needs an answer: it is
+     inside the menu here, so the button that opens it does the pulsing */
+  body.game-danger:not(.mode-quiz) .modebtn,
+  body.game-needquiz:not(.mode-quiz) .modebtn{border-color:#f2705f;color:var(--bright);
+    animation:wb-gq .7s ease-in-out infinite alternate}
+
+  /* open: the modes on a line under the bar, then the mode's own settings.
+     In the page's flow, so the card moves down rather than being covered. */
+  .slider .modes,.mopts{display:none}
+  body.tools-open .slider{flex-wrap:wrap;height:auto}
+  body.tools-open .slider .name{height:var(--tb);flex:1 1 0}
+  body.tools-open .slider .modes{display:flex;order:3;flex:0 0 calc(100% + 48px);
+    margin:0 -4px 0 -44px;gap:0;padding:0 4px;box-sizing:border-box;
+    background:var(--s0);border:0;border-bottom:1px solid var(--line)}
+  .slider .md,.slider .md.gmode{flex:1 1 0;min-width:0;width:auto;height:54px;
     margin:0;border:0;border-radius:0;background:none;position:relative;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:3px;font-size:1.125rem;color:var(--muted);-webkit-tap-highlight-color:transparent}
   .slider .md:hover{border:0}
-  .slider .md::after{font-size:0.625rem;font-weight:600;letter-spacing:.02em;
+  .slider .md::after{font-size:0.6875rem;font-weight:600;letter-spacing:.02em;
     color:var(--dim);line-height:1}
-  .slider .md[data-mode="info"]::after{content:"Read"}
-  .slider .md[data-mode="card"]::after{content:"Cards"}
-  .slider .md[data-mode="quiz"]::after{content:"Quiz"}
-  .slider .md[data-mode="listen"]::after{content:"Listen"}
-  .slider .md.gmode::after{content:"Game"}
   .slider .md[aria-pressed="true"],.slider .md.gmode[aria-pressed="true"]{
     background:none;border:0;color:var(--accent3)}
   .slider .md[aria-pressed="true"]::after{color:var(--accent3)}
-  .slider .md[aria-pressed="true"]::before{content:"";position:absolute;top:-1px;
-    left:24%;right:24%;height:2px;border-radius:0 0 2px 2px;background:var(--accent)}
+  .slider .md[aria-pressed="true"]::before{content:"";position:absolute;bottom:0;
+    left:24%;right:24%;height:2px;border-radius:2px 2px 0 0;background:var(--accent)}
   .slider .md.gmode[aria-pressed="true"]::before{background:#ff9f5a}
+  body.tools-open.mode-info .mopts{display:flex;order:4;flex:0 0 calc(100% + 48px);
+    margin:0 -4px 0 -44px;padding:8px 12px 10px;box-sizing:border-box;flex-wrap:wrap;
+    align-items:center;gap:8px;background:var(--s0);border-bottom:1px solid var(--line)}
+  .mopts>button{height:36px;padding:0 12px;border:1px solid var(--edge);border-radius:9px;
+    background:var(--s3);color:var(--text2);font:inherit;font-size:0.8125rem;cursor:pointer}
+  .mopts .ropts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:0.8125rem;
+    color:var(--text2)}
+  .mopts .ropts label{display:inline-flex;align-items:center;gap:7px;min-height:36px;white-space:nowrap}
+  .mopts .ropts .sh{display:none}
+  .mopts .ropts input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+  .mopts .ropts .ro-n{width:3em;padding:4px;background:var(--s3);border:1px solid var(--edge);
+    color:var(--text);border-radius:6px;font:inherit;text-align:center}
 
-  /* what used to sit at the bottom of the screen moves up over the tabs */
-  body:has(#modes) #edtoast,body:has(#modes) .wbpop{bottom:calc(var(--tabs) + 14px)}
-  body:has(#modes) #bknag{bottom:calc(var(--tabs) + 10px)}
-  body:has(#modes) .wbauto{bottom:calc(var(--tabs) + 8px)}
-  body:has(#modes).has-wbauto .wbpop{bottom:calc(var(--tabs) + 60px)}
+  /* what used to sit at the bottom of the screen */
+  body:has(#modes) #edtoast,body:has(#modes) .wbpop{bottom:calc(var(--foot) + 14px)}
+  body:has(#modes) #bknag{bottom:calc(var(--foot) + 10px)}
+  body:has(#modes) .wbauto{bottom:calc(var(--foot) + 8px)}
+  body:has(#modes).has-wbauto .wbpop{bottom:calc(var(--foot) + 60px)}
 
-  /* Flashcards and the quiz fill what is left between the bar and the tabs. */
+  /* Flashcards and the quiz fill everything under the bar. Shuffle, Reverse,
+     Reset and the quiz's settings come with the menu; the score stays. */
   body.mode-card .right,body.mode-quiz .right,
   body.no-lessons.mode-card .right,body.no-lessons.mode-quiz .right{
-    height:calc(100vh - 48px - var(--tabs));height:calc(100dvh - 48px - var(--tabs));
-    min-height:380px}
+    height:calc(100vh - var(--tb) - var(--foot));height:calc(100dvh - var(--tb) - var(--foot));
+    min-height:380px;display:flex;flex-direction:column}
+  body.mode-card .right>.fcwrap,body.mode-quiz .right>.quiz{flex:1 1 0;height:auto;min-height:0}
+  body:not(.tools-open) .mbar{padding:4px 14px;border-bottom:0}
+  body:not(.tools-open) .mbar:not(:has(.score:not(:empty))):not(:has(.qstreak:not([hidden]))),
+  body:not(.tools-open) .mbar button,body:not(.tools-open) .qtools,
+  body:not(.tools-open) .fshell .fbar{display:none}
+  body.tools-open .mbar button,body.tools-open .qtools .nbtn,body.tools-open .qtools .qshow,
+  body.tools-open .fbar .fcog{min-height:32px}
+  .fbar .fdots{display:none}
 
   /* the lessons: gone until asked for, then a sheet from the bottom.
      `position` again here because the grip's `.menu{position:relative}`
@@ -2395,15 +2471,8 @@ body.reviewing .aboutlesson{display:none}
      picture, or the reader's own emoji, keeps the size above. (Audit, 9 Dec) */
   .left .nopic:not(.mine):not(.ascii){width:min(160px,100%,22svh);font-size:2.6rem}
   .left:has(.nopic:not(.mine):not(.ascii)){padding:10px 16px}
-  /* "Change picture" hung half off the picture's right edge. Inside its
-     corner instead, on a dark glass pill that reads on any picture. */
-  /* the picture is centred and as wide as min(pane less padding, 40svh), so
-     its right edge is that far in from the pane's: put the pill 8px inside */
-  .left .picedit{top:24px;right:24px;
-    right:calc((100vw - min(100vw - 32px, 40svh)) / 2 + 8px);
-    padding:4px 11px;opacity:1;
-    background:rgba(10,10,17,.68);border-color:rgba(255,255,255,.16);color:#fff;
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  /* "Change picture" sat on the picture; it is in the "Read ▾" menu now. */
+  .left .picedit{display:none}
 }
 
 /* All lessons, on a phone: thirty category chips wrapped into two screens
@@ -2486,14 +2555,73 @@ a.mm{text-decoration:none}
 .hellox:hover{color:var(--bright);background:var(--s3)}
 body:not(.mode-info) .hello{display:none}
 
-/* Phone bar: ‹ › and ☰ were 34px and 32x30 - under the 44px a thumb needs
-   (Apple and WCAG 2.5.5). The bar is 48px tall, so 44 still fits inside it. */
+/* ------------------------------------------- the word, on a phone (Dec 2026)
+   Dan: "We just need the important information." On his 360x636 screen the
+   picture, a blue link and three buttons came before the meaning, which was
+   off the bottom. The order is now what a learner needs: picture, word, how it
+   sounds, what it means, hear it, how to remember it - on one screen. */
 @media(max-width:900px){
-  .slider .pager{gap:0}
-  .slider .pager button{width:44px;height:44px}
-  .slider .pager .count{min-width:44px}
-  .rail .burger{width:44px;height:44px}
+  .left{padding:10px 16px 0;background:none}
+  .left img{max-height:34vh;max-height:34svh}
+  .left .nopic.drawn,.left .nopic.ascii,.left .nopic.mine{width:min(360px,100%,34svh)}
+  .right{border-top:0}
+  body.mode-info .right{padding:12px 16px 24px}
+  .showbar{display:none}
+
+  body.mode-info .info>.card:not(.sc):not([hidden]){display:flex;flex-wrap:wrap;
+    align-items:center;column-gap:10px}
+  body.mode-info .info>.card:not(.sc)>*{flex:0 0 100%;min-width:0;order:20}
+  body.mode-info .info>.card:not(.sc)>.throw{order:1}
+  /* sound, tone and part of speech: one line, wrapping when it must */
+  body.mode-info .info>.card:not(.sc)>.rom,
+  body.mode-info .info>.card:not(.sc)>.rdg,
+  body.mode-info .info>.card:not(.sc)>.ipa,
+  body.mode-info .info>.card:not(.sc)>.tone,
+  body.mode-info .info>.card:not(.sc)>.pos{flex:0 1 auto;order:2;margin-top:2px}
+  body.mode-info .info>.card:not(.sc)>.en{order:3;margin-top:8px;line-height:1.35}
+  body.mode-info .info>.card:not(.sc)>.unote,
+  body.mode-info .info>.card:not(.sc)>.forms{order:4}
+  /* the sound row: Say it, Slowly, the mouth, and the problem flag far right */
+  body.mode-info:not(.hide-sound) .info>.card:not(.sc)>.plays{display:contents}
+  .info>.card:not(.sc)>.plays>button,.info>.card:not(.sc)>.mouthbox .mouthbtn{
+    order:5;min-height:40px;margin-top:12px;margin-bottom:0}
+  .info>.card:not(.sc)>.plays>button{flex:0 0 auto}
+  .info>.card>.plays>.ropts{display:none}
+  body.mode-info .info>.card:not(.sc)>.mouthbox{order:6;flex:0 0 auto;margin:0}
+  body.mode-info .info>.card:not(.sc)>.mouthbox:has(.mouthpanel:not([hidden])){order:8;flex:0 0 100%}
+  .info>.card:not(.sc) .mouthbtn{font-size:0;width:44px;padding:0;border-radius:8px}
+  .info>.card:not(.sc) .mouthbtn::before{content:"\1F444";font-size:1.0625rem}
+  .info>.card:not(.sc)>.plays>.probbtn{order:7;margin-left:auto;width:44px;padding:0;
+    justify-content:center;font-size:1rem}
+  .info>.card:not(.sc)>.plays>.probbtn .pt{display:none}
+  body.mode-info .info>.card:not(.sc)>.aid{margin-top:14px;padding:10px 12px}
+  body.mode-info .info>.card:not(.sc)>.aid.empty{margin-top:8px;padding:0}
+  .info .aid:not(.empty) .aidedit span{display:none}
+  .info .aid.empty .aidedit{min-height:36px}
+  .info .aid p{margin-top:4px}
+
+  /* the quiz: the question and its answers on one screen. An answer's two
+     labelled sound buttons pushed it off the right-hand edge; one 🔊 is enough
+     to hear a choice by. */
+  body.mode-quiz .quiz{padding:10px 14px 24px;flex-wrap:nowrap}
+  body.mode-quiz .qtools{position:static;flex:none}
+  .qcard{padding:14px;gap:8px}
+  .qask{margin-bottom:8px}
+  .qcard img{max-height:22vh;max-height:22svh}
+  .qopts{grid-template-columns:minmax(0,1fr);gap:8px}
+  .qopt .qtext{flex-wrap:wrap;gap:4px 10px;position:relative}
+  .qopt .qtext:has(.f-snd){padding-right:48px;min-height:36px}
+  .qopt .f-rom{white-space:nowrap}
+  .qopt .f-snd{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+  .qopt .f-snd button{display:none}
+  .qopt .f-snd button:first-child{display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:36px;padding:0;font-size:0}
+  .qopt .f-snd button:first-child::before{content:"\1F50A";font-size:1rem}
 }
+/* the way to the dialogue, or back to the words, is under the card at every
+   size: it was the first thing read, above the word itself */
+.info>.builtfrom{display:block;margin:22px 0 0}
+body:not(.mode-info) .info>.builtfrom{display:none}
 
 /* ---------------------------------------------------------------- dialogues
    /conversations/<name>/ (audit, 9 Dec 2026): two people talking, a man and
@@ -2560,7 +2688,6 @@ body:not(.mode-info) .hello{display:none}
 .dnav a{color:var(--accent2);text-decoration:none}
 .dlist .dt{font-size:1.0625rem;color:var(--bright);text-decoration:none;font-weight:600}
 .dlist .dt:hover{color:var(--accent2)}
-.dlglink{display:block;padding-right:96px}
 /* "Say it in Thai" (quiz, audit 9 Dec 2026) */
 .qsayit{display:flex;flex-direction:column;gap:10px}
 .qsayhow{font-size:0.875rem;color:var(--muted);margin:0}
@@ -2578,7 +2705,8 @@ body:not(.mode-info) .hello{display:none}
 .partn.full .prm,.partn.full .pmn{font-size:14px}
 .partn.full{font-size:15px}
 .partn.full .pk{flex-basis:120px}
-@media (max-width:640px){.partn .prow{flex-direction:column;gap:0}.partn .pk{flex:none}}
+/* .full too: its 120px of width became 120px of empty height in a column */
+@media (max-width:640px){.partn .prow{flex-direction:column;gap:0}.partn .pk,.partn.full .pk{flex:none}}
 /* Today's session (audit plan item 5) */
 .menu .mcont.mtoday{border-color:var(--accent,#4d8dff)}
 .menu .mcont.mtoday .ck{color:var(--accent,#4d8dff)}
@@ -2587,3 +2715,97 @@ body:not(.mode-info) .hello{display:none}
    player inside the question (the Clip Finder, WordBase) */
 .qclipbox { display: flex; justify-content: center; margin: 8px 0; }
 .qclipframe { width: min(420px, 100%); aspect-ratio: 16/9; border: 0; border-radius: 10px; background: #000; }
+
+/* My language (shell.js): the picker in the menu, and the mark on text the
+   browser translated by itself */
+.mm-lang label{display:flex;align-items:center;gap:8px;width:100%}
+.mm-lang select{margin-left:auto;max-width:55%;font:inherit;font-size:0.8125rem;background:var(--bg2,transparent);color:inherit;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.mm-lang .mm-note{font-size:0.75rem;color:var(--text2);margin:6px 0 0 30px}
+.lt-auto{font-style:italic}
+.lt-auto::after{content:" \00b7 auto";font-size:0.7em;font-style:normal;color:var(--text2)}
+
+/* ------------------------------------------- languages that are not Thai
+   (app/languages.py, SITE_ROWS): the article before a noun, the IPA or the
+   kana, a one-line note, the plural and the second form. */
+.art{color:var(--accent2);font-weight:500}
+.info .rdg{font-size:1.25rem;color:var(--text2);margin-top:4px}
+.info .ipa{font-size:1.0625rem;color:var(--accent2);margin-top:4px;letter-spacing:.01em}
+.unote{font-size:0.875rem;color:var(--text3);margin-top:6px;line-height:1.45}
+.forms{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:0.9375rem;color:var(--text)}
+.forms .fk{font-size:0.75rem;color:var(--dim);margin-right:3px}
+.lmain .rdg{font-size:1.5rem;color:var(--text2);margin-bottom:4px}
+.lmain .ipa{font-size:1.125rem;color:var(--accent2);margin-bottom:6px}
+.lmain .forms{margin:0 0 12px}
+.fface .f-rdg,.qcard .f-rdg{font-size:1.125rem;color:var(--text2)}
+.fface .f-ipa,.qcard .f-ipa{font-size:1rem;color:var(--accent2)}
+.qopt .f-ipa,.qopt .f-rdg{font-size:0.8125rem;color:var(--accent2)}
+.f-forms{font-size:0.875rem;color:var(--text3)}
+body.hide-rdg .info .rdg,body.hide-ipa .info .ipa{display:none}
+body.hide-forms .info .forms,body.hide-forms .info .unote{display:none}
+
+/* ------------------------------------------------- less on every screen
+   Dan, 26 Dec 2026: "We just need the important information." */
+
+/* the menu: the rows a learner uses, and the rest behind More settings */
+.mm-more>summary{list-style:none;cursor:pointer}
+.mm-more>summary::-webkit-details-marker{display:none}
+.mm-more>summary .t{flex:1}
+.mm-more>summary::after{content:"\203A";color:var(--faint);transition:transform .15s}
+.mm-more[open]>summary::after{transform:rotate(90deg)}
+.mm-more[open]{padding-bottom:4px}
+.mm-more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* a dialogue: Play first, how to use the page for whoever wants it */
+.dlg .dhow{margin:0 0 14px;font-size:0.875rem;color:var(--text3)}
+.dlg .dhow summary{cursor:pointer;color:var(--accent2);padding:4px 0}
+.dlg .dhow .dsteps{margin:6px 0 0 1.2em}
+.dlg .dbar{margin-bottom:12px}
+
+.menu .mhint{display:none}
+
+@media(max-width:900px){
+  /* the lessons, as a sheet: the course is what it is for, so the course is
+     on the first screen of it. Search and the day's study are one line each,
+     the counters are chips, and My lessons shows once there is something in
+     it (hold a lesson to put one there). */
+  .menu .mhead{padding:14px 10px 2px 4px;border-bottom:0}
+  .menu .mhead .brand,body:not(.no-lessons) .menu .mhead .brand{padding:4px 10px;font-size:0.9375rem}
+  .menu .find{padding:4px 12px 6px}
+  .menu .find input{padding:7px 10px}
+  .menu .mcont{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;
+    gap:2px 10px;padding:8px 12px;margin:2px 0 6px}
+  .menu .mcont .ck{grid-column:1}
+  .menu .mcont .ct{grid-column:2}
+  .menu .mcont .ctt{font-size:0.8125rem;text-align:right}
+  .menu .mcont .cs{display:none}
+  .menu .mcont .cbar{grid-column:1/-1;height:3px}
+  .menu .mtiles{display:flex;gap:6px;margin:0}
+  .menu .mtiles a.item.tile{flex:0 1 auto;flex-direction:row;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;min-height:32px}
+  .menu .mtiles a.item.tile .n,.menu .mtiles a.item.tile .lb{font-size:0.75rem}
+  .menu .mtiles a.item.tile .lb{overflow:visible;color:var(--text2)}
+  .menu .mtiles a.item.tile .n{color:var(--dim);font-weight:600}
+  .menu .mcourses:has(.secstrip.big){display:none}
+  .menu .grp.course{margin-top:6px;padding-top:10px;border-top-width:1px}
+  .menu .mtabs{margin:6px 4px 4px}
+  .menu .mtabs button{padding:6px 4px}
+  .menu .mtabs button small{display:none}
+  .menu nav:has(.mcourses .secstrip.big) .mhint{display:block;font-size:0.75rem;color:var(--dim);
+    padding:8px 10px 2px}
+  .menu nav.q .mhint{display:none !important}
+  .menu .where{padding:8px 10px}
+  .menu .where .wk{display:none}
+
+  /* the ☰ menu's rows are as tall as a thumb */
+  .mainmenu .mm-more>summary{min-height:40px}
+}
+
+@media(max-width:640px){
+  /* the word page's header on one line, whatever the language is called */
+  .lbar{padding:10px 14px;gap:10px}
+  .lbar .lhome{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .lbar nav{flex:none;gap:12px}
+  .lbar a{white-space:nowrap;font-size:0.8125rem}
+  .lbar .lhome{font-size:0.875rem}
+  .lmain{padding:16px 16px 48px}
+}
